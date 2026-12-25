@@ -1,6 +1,6 @@
 #We want to import the chat with teach function so that users can chat with the AI and get studying assistance
 
-from AI import chat_with_teacher
+from AI import chat_with_teacher, flash_card_content
 from flask import Flask, render_template, jsonify, request, redirect
 import os
 
@@ -30,6 +30,22 @@ def askTeach():
                 return jsonify({"success": False, "status": 400, "message": answer.get("message")})
         except Exception as e:
             return jsonify({"error": str(e), "status": 400, "success": False});
+
+
+#This will be the route that handles getting the information in flash card format for our front end code to create the flash cards
+@app.route("/flashCard")
+def flashCard():
+    try:
+        cards = flash_card_content()
+        # Here we will check whether we were able to successfully get an answer from our AI
+        if (cards.get("success")):
+            return jsonify({"success": True, "status": 200, "message": cards.get("content")})
+        elif (not cards.get("success")):
+            print(cards.message)  # Just so that we can view the issue at hand
+            return jsonify({"success": False, "status": 400, "message": cards.get("message")})
+    except Exception as e:
+        return jsonify({"error": str(e), "status": 400, "success": False});
+
 
 
 
