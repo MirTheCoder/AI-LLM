@@ -2,9 +2,6 @@ from dotenv import load_dotenv
 from groq import BaseModel, Groq #Lets us talk to the Groq AI models
 import os
 import groq
-from langchain_core.prompts import PromptTemplate #Lets us create prompts for the AI to respond to
-from langchain_core.output_parsers import PydanticOutputParser #Lets us parse the output from the AI
-
 
 load_dotenv() #Needed in order to load our .env file
 
