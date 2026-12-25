@@ -1,0 +1,1 @@
+from AI import chat_with_teacher #We want to import the chat with teach function so that users can chat with the AI and get studying assistance
