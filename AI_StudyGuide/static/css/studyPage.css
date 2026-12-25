@@ -102,3 +102,17 @@ body{
     border: 10px grey solid;
     border-radius: 7px;
 }
+
+.flash-card-button{
+    background-color: tan;
+    border:5px #F0E9D6 solid;
+    border-radius: 7px;
+}
+
+.routes-container{
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    margin: auto;
+    align-items: center;
+}
