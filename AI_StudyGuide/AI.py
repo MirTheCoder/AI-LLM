@@ -16,10 +16,6 @@ print("Chat bot is ready! Type your message and press Enter to chat. Type 'exit'
 
 #We are creating a function that will allow users to send requests to our groq API in order for it to teach them.
 def chat_with_teacher(prompt, role="You are a helpful tutor that will help students with their studies and answer their questions."):
-    user_input = input("You: ")
-
-    print("Chatbot: ", end="", flush=True) #Prints the chatbot's response on the same line as "Chatbot: "
-
     try:
         response = client.chat.completions.create(
             model="openai/gpt-oss-120b", #this specifies the model we want the user to be able to talk to
@@ -29,17 +25,17 @@ def chat_with_teacher(prompt, role="You are a helpful tutor that will help stude
                 {"role": "system", "content": role},
             {"role": "user", "content": prompt}
         ]
-    )
-        return response.choices[0].message.content
+        )
+        return {"success": True, "content": response.choices[0].message.content or ""} #Assuring that our function will return a string if we are able to reach the AI
 
     #This will handle any rate limit issues that we run into
     except groq.RateLimitError:
-        return "Sorry, but you have reached your API requests limit. Please try again later."
+        return {"success": False, "message": "Rate limit exceeded, please try again later."}
         print("Sorry, but you have reached your API requests limit. Please try again later.")
     #This will handle any other issues/errors that arise
     except Exception as e: 
         print(f"An error occurred: {e}")
-        return f"An error occurred: {e}"
+        return {"success": False, "message": f"An error occurred: {e}"}
 
     return response.choices[0].message.content
 

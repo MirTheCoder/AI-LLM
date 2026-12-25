@@ -1,0 +1,66 @@
+body{
+    background-color: beige;
+}
+
+.title{
+    font-size: 3.8rem;
+    text-align: center;
+    font-family: "Oi", serif;
+    font-weight: 400;
+    font-style: normal;
+    color: #892201;
+    -webkit-text-stroke: 2px black;
+}
+
+.ask-form{
+    text-align:center;
+    padding: 20px;
+    border-radius: 7px;
+    background-color: #C78752;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 500px;
+    margin: auto;
+
+}
+
+.ask-button{
+    border-radius: 5px;
+    width: 100px;
+    padding: 12px;
+    margin: auto;
+    background-color: #EADDCA;
+    border: 4px #D2B48C solid;
+    font-family: "Luckiest Guy", cursive;
+    font-weight: 400;
+    font-style: normal;
+    text-align: center;
+    color: #924E3C;
+    font-size: 1.2rem;
+}
+
+.questionBox{
+    border-radius: 7px;
+    border: 3px brown solid;
+}
+
+.answer-box{
+    width: 600px;
+    margin:auto;
+    text-align: left;
+    font-size: 2.0 rem;
+    font-family: "IBM Plex Serif", serif;
+    font-weight: 100;
+    font-style: normal;
+    padding: 25px;
+    background-color: #A67B5B;
+    overflow-y: auto;
+    border: 4px brown solid;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+.answerText{
+    overflow-y: auto;
+}

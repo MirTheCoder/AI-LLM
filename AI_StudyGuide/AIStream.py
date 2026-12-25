@@ -17,7 +17,7 @@ print("Chat bot is ready! Type your message and press Enter to chat. Type 'exit'
 while True:
     user_input = input("You: ")
     #Break the loop if the user types 'exit', thus signaling the end of the chat session
-    if user_input.lower() == 'exit': #Put it to .lower to prevent any cae sensitivity issues
+    if user_input.lower() == 'exit': #Put it to .lower to prevent any case sensitivity issues
         print("Exiting chat. Goodbye!")
         break
 
