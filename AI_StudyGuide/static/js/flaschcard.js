@@ -34,79 +34,83 @@ askForm.addEventListener('submit', async (e) => {
 
     let data = await response.json();
     if(data.success){
-
         //This will be dummy data that we will use to test our code
         deck = data.message;
-        //We want to create question and answer cards to show to the users
-        questionCard = document.createElement('div')
-        let questionCount = document.createElement('p')
-        let questionContent = document.createElement('h2') //This will hold the actual question
-        revealButton = document.createElement('button')
-        questionContent.textContent = deck[cardNum].question
-        questionCard.classList.add('question-card');
-        questionContent.classList.add('question-content')
-        questionCount.classList.add('question-count');
-        revealButton.classList.add('reveal-button');
-        revealButton.id = 'reveal-button';
-        revealButton.textContent = 'Reveal';
-        questionCount.textContent = `Question: ${cardNum + 1}`
-        questionCard.appendChild(questionCount);
-        questionCard.appendChild(questionContent);
-        questionCard.appendChild(revealButton);
 
-        answerCard = document.createElement('div')
-        let answerCount = document.createElement('p')
-        let answerContent = document.createElement('h2') //This will hold the actual question
-        backButton = document.createElement('button')
-        backButton.textContent = 'Back';
-        answerContent.textContent = deck[cardNum].answer
-        answerCard.classList.add('answer-card');
-        answerContent.classList.add('answer-content')
-        answerCount.classList.add('answer-count');
-        backButton.classList.add('back-button');
-        backButton.id = 'back-button';
-        answerCount.textContent = `Answer: ${cardNum + 1}`
-        answerCard.appendChild(answerCount);
-        answerCard.appendChild(answerContent);
-        answerCard.appendChild(backButton);
+        if(deck.length <= 0){
+            //We want to create question and answer cards to show to the users
+            questionCard = document.createElement('div')
+            let questionCount = document.createElement('p')
+            let questionContent = document.createElement('h2') //This will hold the actual question
+            revealButton = document.createElement('button')
+            questionContent.textContent = deck[cardNum].question
+            questionCard.classList.add('question-card');
+            questionContent.classList.add('question-content')
+            questionCount.classList.add('question-count');
+            revealButton.classList.add('reveal-button');
+            revealButton.id = 'reveal-button';
+            revealButton.textContent = 'Reveal';
+            questionCount.textContent = `Question: ${cardNum + 1}`
+            questionCard.appendChild(questionCount);
+            questionCard.appendChild(questionContent);
+            questionCard.appendChild(revealButton);
 
-        //These will handle the movement between different sets within the card deck
-        image1 = document.createElement('img')
-        image2 = document.createElement('img')
-        var arrowHolder = document.createElement('div')
-        arrowHolder.classList.add('arrow_holder');
-        image1.id = 'right_arrow';
-        image2.id = 'left_arrow';
-        image1.src = "../static/images/right_arrow.png";
-        image2.src = "../static/images/left_arrow.png";
-        image1.classList.add('arrow_image')
-        image2.classList.add('arrow_image')
+            answerCard = document.createElement('div')
+            let answerCount = document.createElement('p')
+            let answerContent = document.createElement('h2') //This will hold the actual question
+            backButton = document.createElement('button')
+            backButton.textContent = 'Back';
+            answerContent.textContent = deck[cardNum].answer
+            answerCard.classList.add('answer-card');
+            answerContent.classList.add('answer-content')
+            answerCount.classList.add('answer-count');
+            backButton.classList.add('back-button');
+            backButton.id = 'back-button';
+            answerCount.textContent = `Answer: ${cardNum + 1}`
+            answerCard.appendChild(answerCount);
+            answerCard.appendChild(answerContent);
+            answerCard.appendChild(backButton);
 
-
-        createArrowEventListeners();
-
-
-        arrowHolder.appendChild(image2)
-        arrowHolder.appendChild(image1)
+            //These will handle the movement between different sets within the card deck
+            image1 = document.createElement('img')
+            image2 = document.createElement('img')
+            var arrowHolder = document.createElement('div')
+            arrowHolder.classList.add('arrow_holder');
+            image1.id = 'right_arrow';
+            image2.id = 'left_arrow';
+            image1.src = "../static/images/right_arrow.png";
+            image2.src = "../static/images/left_arrow.png";
+            image1.classList.add('arrow_image')
+            image2.classList.add('arrow_image')
 
 
+            createArrowEventListeners();
 
-        //Add the question and answer to the card section in order for it to be visible to the users
-        cardSection.appendChild(questionCard);
-        cardSection.appendChild(answerCard);
-        cardSection.appendChild(arrowHolder)
 
-        //Remove the hide class if an answer has been given
-        if(cardSection.classList.contains('hide')){
-            cardSection.classList.remove('hide')
+            arrowHolder.appendChild(image2)
+            arrowHolder.appendChild(image1)
+
+
+
+            //Add the question and answer to the card section in order for it to be visible to the users
+            cardSection.appendChild(questionCard);
+            cardSection.appendChild(answerCard);
+            cardSection.appendChild(arrowHolder)
+
+            //Remove the hide class if an answer has been given
+            if(cardSection.classList.contains('hide')){
+                cardSection.classList.remove('hide')
+            }
+
+            //We want to first start off by keeping the answer card hidden, so that the user has to click to reveal it
+            if(!answerCard.classList.contains('hide')){
+               answerCard.classList.add('hide')
+            }
+
+            createButtonEventListeners();
+        } else {
+            alert('We were unable to create a flashcard set due to the format of your question, please try to rephrase your input/question')
         }
-
-        //We want to first start off by keeping the answer card hidden, so that the user has to click to reveal it
-        if(!answerCard.classList.contains('hide')){
-           answerCard.classList.add('hide')
-        }
-
-        createButtonEventListeners();
 
     } else {
         alert('We unfortunately can not process an answer for your question at this time, please try again next time')
