@@ -42,7 +42,7 @@ def chat_with_teacher(prompt, role="You are a helpful tutor that will help stude
 
 
 # We are creating a function that will allow users to send requests to our groq API in order for it to teach them.
-def flash_card_content():
+def flash_card_content(prompt):
 
     #This will allow us to control how our AI will respond to the users prompts
     system_role = """You are a flashcard maker for a study website. The user will give you a topic, a question, or study notes.
@@ -62,7 +62,7 @@ def flash_card_content():
             model="openai/gpt-oss-120b",  # the model that generates the flashcards
             messages=[
                 {"role": "system", "content": system_role},  # how the AI should behave
-                {"role": "user", "content": "Biology"}  # what the user typed
+                {"role": "user", "content": prompt}  # what the user typed
             ],
             #This tells the AI to send us its answers/response in JSON format
             response_format={"type": "json_object"}
@@ -70,8 +70,6 @@ def flash_card_content():
 
         #loads the JSON data into our cards variable
         cards = json.loads(response.choices[0].message.content)["cards"]
-        print(cards)
-
         return {"success": True, "content": cards}  # Return the list of question and answer so that we can create cards out of them
 
     # This will handle any rate limit issues that we run into

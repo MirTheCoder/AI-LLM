@@ -13,6 +13,10 @@ groq_api_key = os.environ.get("GROQ_API_KEY")
 def index():
     return render_template("index.html")
 
+@app.route("/flashcard")
+def flashCard():
+    return render_template("flashcards.html")
+
 
 #This is the route our frontend will call to submit users questions to the AI
 @app.route("/askTeach", methods=["POST"])
@@ -33,18 +37,20 @@ def askTeach():
 
 
 #This will be the route that handles getting the information in flash card format for our front end code to create the flash cards
-@app.route("/flashCard")
-def flashCard():
-    try:
-        cards = flash_card_content()
-        # Here we will check whether we were able to successfully get an answer from our AI
-        if (cards.get("success")):
-            return jsonify({"success": True, "status": 200, "message": cards.get("content")})
-        elif (not cards.get("success")):
-            print(cards.message)  # Just so that we can view the issue at hand
-            return jsonify({"success": False, "status": 400, "message": cards.get("message")})
-    except Exception as e:
-        return jsonify({"error": str(e), "status": 400, "success": False});
+@app.route("/get-flashcard-content", methods=["POST"])
+def getFlashCardContent():
+    if request.method == "POST":
+        question = request.form["question"]
+        try:
+            cards = flash_card_content(question) #We will send the users question back to the AI so that it can generate flashcards for the given topic
+            # Here we will check whether we were able to successfully get an answer from our AI
+            if (cards.get("success")):
+                return jsonify({"success": True, "status": 200, "message": cards.get("content")})
+            elif (not cards.get("success")):
+                print(cards.message)  # Just so that we can view the issue at hand
+                return jsonify({"success": False, "status": 400, "message": cards.get("message")})
+        except Exception as e:
+            return jsonify({"message": str(e), "status": 400, "success": False})
 
 
 
@@ -52,4 +58,4 @@ def flashCard():
 
 
 if __name__ == "__main__": #Run only if launched from this terminal
-    app.run(debug=True, host="0.0.0.0", port=4000)
+    app.run(host="0.0.0.0", port=4000)
