@@ -37,7 +37,7 @@ askForm.addEventListener('submit', async (e) => {
         //This will be dummy data that we will use to test our code
         deck = data.message;
 
-        if(deck.length <= 0){
+        if(deck.length > 0){
             //We want to create question and answer cards to show to the users
             questionCard = document.createElement('div')
             let questionCount = document.createElement('p')
