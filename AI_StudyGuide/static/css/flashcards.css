@@ -127,6 +127,9 @@
     background-color: grey;
 }
 
+.homeButton{
+    padding: 25px;
+}
 /* Make sure to have the hide class after any mention of display since any display properties you add after hide can affect it*/
 .hide{
     display: none;

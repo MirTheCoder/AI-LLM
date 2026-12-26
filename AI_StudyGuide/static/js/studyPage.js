@@ -1,6 +1,7 @@
 //let answerBox = document.getElementById('answer-box');
 let askForm = document.getElementById('ask-form');
 let flash = document.getElementById('flash-card-button')
+let quiz = document.getElementById('quiz-button')
 
 //We are adding a listener here that will allow us to obtain the users questions
 /*askForm.addEventListener('submit', async (e) => {
@@ -37,17 +38,12 @@ let flash = document.getElementById('flash-card-button')
 }) */
 
 //This function will handle getting the flashcard content which will be in json format
-flash.addEventListener('click', async () => {
-    const response = await fetch('/get-flashcards-content')
-    let data = await response.json();
-    if(data.success){
-        alert('The flash card system is working')
-        console.log(data.message)
-    } else {
-        alert('It did not work')
-    }
-})
+
 
 flash.addEventListener('click', () => {
     window.location.href = '/flashcard';
+})
+
+quiz.addEventListener('click', () => {
+    window.location.href = '/quiz';
 })

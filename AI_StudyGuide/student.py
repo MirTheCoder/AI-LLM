@@ -17,6 +17,10 @@ def index():
 def flashCard():
     return render_template("flashcards.html")
 
+@app.route("/quiz")
+def quiz():
+    return render_template("quiz.html")
+
 
 #This is the route our frontend will call to submit users questions to the AI
 @app.route("/askTeach", methods=["POST"])
