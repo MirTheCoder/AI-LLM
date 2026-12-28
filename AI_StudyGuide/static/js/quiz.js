@@ -8,6 +8,8 @@ let QA = null //Starting off Q&A as null so that we can later edit the value of 
 let count = 0; //We will do this to make count editable on a global scale in our javascript file
 let back = document.getElementById('back');
 let next = document.getElementById('next');
+let submission = document.getElementById('submit-form');
+let score = 0;
 
 //Users can go back to the homepage via the home button
 homeButton.addEventListener('click', () => {
@@ -20,21 +22,22 @@ askForm.addEventListener('submit', async (e) => {
     if(!quizBox.classList.contains('hide')){
         quizBox.classList.add('hide');
     }
-    /*formData = new FormData(askForm)
+    formData = new FormData(askForm)
     //Our way of sending the users question to our backend so that it can forward it to our AI for a response
     const response = await fetch('/get-quiz-content', {
                     method: 'POST',
                     body: formData //We have to send the backend raw formData
     });
 
-    let data = await response.json();*/
-    if(true){
+    let data = await response.json();
+    //Making sure that we both got a response and that the response is not empty
+    if(data.success && data.message.length > 0){
        count = 0; //Start the count of at zero whenever we generate a new quiz
        let answerCount = 1; //Count off each question
-       //QA = data.message; //We will use Q&A to be the store house for all our questions and answers that we have
+       QA = data.message; //We will use Q&A to be the store house for all our questions and answers that we have
 
        //We are going to use dummy data to preserve our API calls
-       QA = [
+       test_data = [
     {
       "question": "Which organelle is primarily responsible for producing ATP in eukaryotic cells?",
       "answers": [
@@ -106,7 +109,7 @@ askForm.addEventListener('submit', async (e) => {
             let div = document.createElement('div')
             div.class = 'answer-pair';
             radioElement.type = 'radio';
-            radioElement.id = `answer${answerCount}`;
+            radioElement.id = answerCount;
             radioElement.name = "answer";
             radioElement.value = QA[count].answers[answerCount-1];
             label.htmlFor = radioElement.name;
@@ -139,12 +142,24 @@ askForm.addEventListener('submit', async (e) => {
 function changeQuestion(e){
     if(e.target.id == "next"){
         if((count + 1) <= (QA.length - 1)){
+            //We will make sure to save the selected answer choice that the user has made, so that when they go back
+            //To the question, it will show their most recent answer
+            const selected = document.querySelector('input[name="answer"]:checked');
+            let chosen = null;
+            if(selected){
+                QA[count].answerStatus = selected.id - 1; //This will allow us to get the positioning of the selected value within our json data
+            }
             count++;
+
 
            questionNum.textContent = `Question number: ${count + 1}`;
            question.textContent = QA[count].question //We will load up the question using this method
            answerBox.innerHTML = "" //We need to make sure that we recent the answer list every time we change the question so that we can repopulate it
-           var answerCount = 0;
+           var answerCount = 1;
+           //Checking to see if the user has previously answered this question, if they have, we will select it again for them
+           if(QA[count].answerStatus != "pending"){
+               chosen = QA[count].answerStatus;
+           }
 
            //We will traverse the answers pertaining to the specific question in order to display each option
            for(val in QA[count].answers){
@@ -153,13 +168,16 @@ function changeQuestion(e){
                 let div = document.createElement('div')
                 div.class = 'answer-pair';
                 radioElement.type = 'radio';
-                radioElement.id = `answer${answerCount}`;
+                radioElement.id = answerCount;
                 radioElement.name = "answer";
                 radioElement.value = QA[count].answers[answerCount-1];
                 label.htmlFor = radioElement.name;
                 label.textContent = QA[count].answers[answerCount-1];
                 div.appendChild(radioElement)
                 div.appendChild(label)
+                if((answerCount-1) == chosen){
+                    radioElement.checked = true; //We want to mark the answer the user has already selected
+                }
                 answerBox.appendChild(div)
                 answerCount++; //We want to make sure that we keep switching out the answer for each go round
            }
@@ -167,12 +185,26 @@ function changeQuestion(e){
         }
     } else {
         if((count - 1) >= 0){
+            //We will make sure to save the selected answer choice that the user has made, so that when they go back
+            //To the question, it will show their most recent answer
+            const selected = document.querySelector('input[name="answer"]:checked');
+            chosen = null;
+
+            //Only set the status if the user did select a value
+            if(selected){
+                QA[count].answerStatus = selected.id - 1; //This will allow us to get the positioning of the selected value within our json data
+            }
             count--;
 
            questionNum.textContent = `Question number: ${count + 1}`;
            question.textContent = QA[count].question //We will load up the question using this method
            answerBox.innerHTML = "" //We need to make sure that we recent the answer list every time we change the question so that we can repopulate it
            var answerCount = 1;
+
+           //Checking to see if the user has previously answered this question, if they have, we will select it again for them
+           if(QA[count].answerStatus != "pending"){
+               chosen = QA[count].answerStatus;
+           }
 
            //We will traverse the answers pertaining to the specific question in order to display each option
            for(val in QA[count].answers){
@@ -181,13 +213,16 @@ function changeQuestion(e){
                 let div = document.createElement('div')
                 div.class = 'answer-pair';
                 radioElement.type = 'radio';
-                radioElement.id = `answer${answerCount}`;
+                radioElement.id = answerCount;
                 radioElement.name = "answer";
                 radioElement.value = QA[count].answers[answerCount-1];
                 label.htmlFor = radioElement.name;
                 label.textContent = QA[count].answers[answerCount-1];
                 div.appendChild(radioElement)
                 div.appendChild(label)
+                if((answerCount-1) == chosen){
+                    radioElement.checked = true; //We want to mark the answer the user has already selected
+                }
                 answerBox.appendChild(div)
                 answerCount++; //We want to make sure that we keep switching out the answer for each go round
            }
@@ -195,3 +230,38 @@ function changeQuestion(e){
         }
     }
 }
+
+//This will handle the quiz submission
+submission.addEventListener('click', (e) =>{
+    e.preventDefault();
+    let results = []
+    let correctAmount = 0; //We will count how many they got correct using this
+    let proceed = true;
+    for(val in QA){
+        console.log(val);
+        console.log(QA);
+        if(QA[val].answerStatus == "pending"){
+            //We will confirm with the user if they would like to continue with their submission or would they rather go back to answering the missing question
+             const confirmed = confirm("You have not yet answered all of th questions...are you sure you want to submit");
+             if(confirmed){
+                break;
+             } else {
+                proceed = false;
+                break;
+             }
+        } else {
+        //We will check every question to see if the user got the question right
+            if(QA[val].answerStatus == QA[val].correctIndex){
+                correctAmount ++;
+                results.push(true); //We will keep an array that shows whether or not the user got the answer right for each question
+            } else {
+                results.push(false) //If they got it wrong, then we will note it in our result list
+            }
+        }
+    }
+     if(proceed == true){
+            score = ((correctAmount / QA.length) * 100).toFixed(2)
+            console.log(score);
+            alert(`Your score is: ${score}`);
+     }
+})
