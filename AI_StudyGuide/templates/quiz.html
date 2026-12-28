@@ -40,6 +40,25 @@
     </form>
 
     <button id="homeButton" type="button" class="homeButton">Home</button>
+
+    <!-- We will use this to display the score of the user along with the answers for each question -->
+     <div class="overlay" id="results-overlay">
+        <div class="popup">
+            <div id="score-board" class="score-board">
+                <h2>Quiz Results</h2>
+                <h1 id="percent"></h1>
+            </div>
+
+            <div id="answer-rerun" class="answer-rerun">
+
+            </div>
+          <div class="button-box">
+            <button id="retryQuiz">Retry</button>
+            <button id="closePopup">Close</button>
+          </div>
+        </div>
+    </div>
+
     <script src="../static/js/quiz.js"></script>
 </body>
 </html>

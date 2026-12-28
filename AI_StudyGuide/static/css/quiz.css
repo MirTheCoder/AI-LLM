@@ -126,6 +126,99 @@
     gap: 6px;
 }
 
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(43, 43, 43, 0.5); /* Semi-transparent dark gray */
+  backdrop-filter: blur(4px);               /* Beautiful modern frosted-glass effect */
+  z-index: 1000;                            /* Forces it to stay on top of everything else */
+
+  /* Flexbox settings to perfectly center the popup box */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* Hidden by default until toggled via JS */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* This class will be added/removed by JavaScript to show/hide the popup */
+.overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The actual popup card box */
+.popup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 90%;
+  max-width: 700px;
+  max-height: 85vh;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #E2DED6;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.15);
+  transform: scale(.9);
+  transition: transform .3s ease;
+}
+.overlay.active .popup { transform: scale(1); }
+
+.score-board {
+  text-align: center;
+  padding: 16px;
+  border-radius: 12px;
+  background: #5B3E2B;
+  color: #fff;
+}
+.score-board h2 { margin: 0; font-size: 1.2rem; }
+.score-board h1 { margin: 4px 0 0; font-size: 3rem; }
+
+.answer-rerun {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;      /* lets the list shrink and scroll */
+  overflow-y: auto;
+}
+
+.answer-box {
+  flex-shrink: 0;
+  padding: 16px;
+  border-radius: 10px;
+  background: #FAF6EE;
+  border: 2px solid #E7DCC9;
+}
+.answer-box.correct { border-color: #3D8B5A; }
+.answer-box.incorrect { border-color: #B8483B; }
+.answer-box h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.answer-box h4 { margin: 4px 0; font-size: 1rem; }
+.answer-box p  { margin: 8px 0 0; color: #5f574f; }
+
+.button-box { display: flex; justify-content: center; gap: 12px; }
+.button-box button {
+  flex: 1;
+  padding: 11px;
+  background: #EFE6D8;
+  color: #5B3E2B;
+  font-weight: 600;
+  border: 1px solid #C9BFB5;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.button-box button:hover { background: #E3D5C4; }
+
+
+
 .hide{
     display: none;
 }
