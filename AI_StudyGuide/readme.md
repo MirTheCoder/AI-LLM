@@ -7,3 +7,4 @@ required packages
 - groq
 - google
 - google-genai
+- dotenv

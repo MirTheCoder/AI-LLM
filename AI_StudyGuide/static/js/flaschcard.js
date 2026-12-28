@@ -1,5 +1,6 @@
 let cardSection = document.getElementById('cards-box');
 let askForm = document.getElementById('ask-form');
+let goHome = document.getElementById('homeButton');
 
 let deck = null;
 let revealButton = null;
@@ -226,3 +227,8 @@ function changeCards(e){
         }
     }
 }
+
+//Users can go back to the homepage via the home button
+homeButton.addEventListener('click', () => {
+    window.location.href = "/";
+})

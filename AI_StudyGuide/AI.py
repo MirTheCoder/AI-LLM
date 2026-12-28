@@ -93,6 +93,7 @@ def quiz_content(prompt):
                         - If the topic is broad, cover its most important introductory concepts, one per card.
                         - If the user gives notes, only use facts from those notes.
                         - Keep questions clear and answers to 1-2 sentences.
+                        - I also want you to add an answer choice to each question you return as well, but I want you to set it to "pending" as shown below
                         - Return an empty list only if the input is gibberish or contains nothing to study.
 
                         Respond only with JSON in this format:
@@ -101,7 +102,8 @@ def quiz_content(prompt):
                           "question": "Question text here",
                           "answers": ["Option A", "Option B", "Option C", "Option D"],
                           "correctIndex": 0,
-                          "explanation": "Brief reason why the answer is correct"
+                          "explanation": "Brief reason why the answer is correct",
+                          "answerChoice": "pending"
                         }
                       ]}"""
 

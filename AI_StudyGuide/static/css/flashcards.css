@@ -19,11 +19,9 @@
     background-color: #EADDCA;
     border: 4px #D2B48C solid;
     font-family: "Luckiest Guy", cursive;
-    font-weight: 400;
     font-style: normal;
     text-align: center;
     color: #924E3C;
-    font-size: 1.2rem;
 }
 
 .questionBox{
@@ -136,6 +134,12 @@
     margin: auto;
     margin-top: 75px;
     align-items: center;
+    font-family: "Luckiest Guy", cursive;
+    font-weight: 400;
+    font-style: normal;
+    text-align: center;
+    color: #924E3C;
+    font-size: 1.2rem;
 }
 
 .title-flashcard{
