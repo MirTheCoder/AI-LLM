@@ -13,6 +13,7 @@ let score = 0;
 let resultsPage = document.getElementById('answer-rerun'); //We will store the list of answers in the results page here
 let scoreBoard = document.getElementById('score-board');
 let resultOverlay = document.getElementById('results-overlay')
+let quizOverlay = document.getElementById('quiz-overlay')
 let closePop = document.getElementById('closePopup')
 let retry = document.getElementById('retryQuiz')
 
@@ -28,10 +29,27 @@ closePop.addEventListener('click', () => {
 //This will allow users to take another test
 retry.addEventListener('click', () => {
   answerBox.innerHTML = "";
+  resultsPage.innerHTML = "";
+  QA = null;
+  count = 0;
+  score = 0;
+
   askForm.requestSubmit();
   if(resultOverlay.classList.contains('active')){
     resultOverlay.classList.remove('active');
   }
+
+  if(quizOverlay.classList.contains('active')){
+    resultOverlay.classList.remove('active');
+  }
+})
+
+next.addEventListener('click', async(e) => {
+        changeQuestion(e);
+})
+
+back.addEventListener('click', (e) => {
+        changeQuestion(e);
 })
 
 
@@ -47,18 +65,23 @@ askForm.addEventListener('submit', async (e) => {
     if(!quizBox.classList.contains('hide')){
         quizBox.classList.add('hide');
     }
-    /*formData = new FormData(askForm)
+
+    if(!quizOverlay.classList.contains('active')){
+        quizOverlay.classList.remove('active');
+    }
+    formData = new FormData(askForm)
     //Our way of sending the users question to our backend so that it can forward it to our AI for a response
     const response = await fetch('/get-quiz-content', {
                     method: 'POST',
                     body: formData //We have to send the backend raw formData
     });
 
-    let data = await response.json();*/
+    let data = await response.json();
     //Making sure that we both got a response and that the response is not empty
-    if(true){ //data.success && data.message.length > 0
+    if(data.success && data.message.length > 0){
        count = 0; //Start the count of at zero whenever we generate a new quiz
        let answerCount = 1; //Count off each question
+       QA = data.message;
         //We will use Q&A to be the store house for all our questions and answers that we have
 
        //We are going to use dummy data to preserve our API calls
@@ -124,7 +147,6 @@ askForm.addEventListener('submit', async (e) => {
       "answerStatus": "pending"
     }
   ]
-  QA = test_data;
        questionNum.textContent = `Question number: ${count + 1}`;
        question.textContent = QA[count].question //We will load up the question using this method
 
@@ -146,18 +168,16 @@ askForm.addEventListener('submit', async (e) => {
             answerCount++; //We want to make sure that we keep switching out the answer for each go round
        }
 
+        if(!quizOverlay.classList.contains('active')){
+            quizOverlay.classList.add('active');
+        }
+
         //Remove the hide class if an answer has been given
         if(quizBox.classList.contains('hide')){
             quizBox.classList.remove('hide')
         }
 
-        next.addEventListener('click', async(e) => {
-            changeQuestion(e);
-        })
 
-        back.addEventListener('click', (e) => {
-            changeQuestion(e);
-        })
 
     } else {
         alert('We unfortunately can not process an answer for your question at this time, please try again next time')
@@ -263,6 +283,9 @@ submission.addEventListener('click', (e) =>{
     let results = []
     let correctAmount = 0; //We will count how many they got correct using this
     let proceed = true;
+    if(quizOverlay.classList.contains('active')){
+        quizOverlay.classList.remove('active');
+    }
     for(val in QA){
         console.log(val);
         console.log(QA);
@@ -270,15 +293,15 @@ submission.addEventListener('click', (e) =>{
             //We will confirm with the user if they would like to continue with their submission or would they rather go back to answering the missing question
             const selected = document.querySelector('input[name="answer"]:checked'); //Since our code will set the status for every question answered besides the last answered question, we will use this as one final check
             if(selected){
-                 const confirmed = confirm("You have not yet answered all of the questions...are you sure you want to submit");
+                 QA[count].answerStatus = selected.id - 1;
+            } else {
+                const confirmed = confirm("You have not yet answered all of the questions...are you sure you want to submit");
                  if(confirmed){
                     break;
                  } else {
                     proceed = false;
                     break;
                  }
-            } else {
-                QA[count].answerStatus = selected.id - 1;
             }
         } else {
         //We will check every question to see if the user got the question right
@@ -293,7 +316,6 @@ submission.addEventListener('click', (e) =>{
      if(proceed == true){
             score = ((correctAmount / QA.length) * 100).toFixed(2)
             console.log(score);
-            alert(`Your score is: ${score}`);
 
             //We will update our popup page with the results of the users quiz
             scoreBoard.querySelector('h1').textContent = `${score}%`;

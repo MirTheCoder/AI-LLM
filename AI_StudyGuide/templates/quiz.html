@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="../static/css/quiz.css">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cherry+Cream+Soda&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
 </head>
 <body>
     <h1 class="quiz-welcome">WELCOME TO QUIZ-A-PALOOZA</h1>
@@ -20,6 +21,8 @@
         </h2>
     </div>
 <!-- Our quiz question and answer will appear within this box-->
+    <div class="overlay" id="quiz-overlay">
+    <div class="popup">
     <form class="quiz-box hide" id="quiz-box">
         <h3 class="question-num" id="question-num"></h3>
         <p id="question" class="question"></p>
@@ -33,6 +36,8 @@
             <button type="Submit" id="submit-form">Submit</button>
         </div>
     </form> <!-- We will use this box to put the AI's answers on display-->
+    </div>
+    </div>
     <!-- Users will be able to submit their questions through here-->
     <form class="ask-form" id="ask-form" action="#">
         <textarea rows="20" cols="80" placeholder="Feel free to ask your questions here" class="questionBox" name="question" required></textarea>

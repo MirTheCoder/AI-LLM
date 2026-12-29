@@ -1,173 +1,734 @@
-.ask-form{
-    text-align:center;
-    padding: 20px;
-    border-radius: 7px;
-    background-color: #C78752;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    width: 500px;
-    margin: auto;
 
+/* ==========================================
+   FLASH-O-RAMA
+   Whimsical Vintage Study Café Theme
+========================================== */
+
+
+/* ---------- GLOBAL STYLES ---------- */
+
+* {
+    box-sizing: border-box;
 }
 
-.ask-button{
-    border-radius: 5px;
-    width: 100px;
-    padding: 12px;
-    margin: auto;
-    background-color: #EADDCA;
-    border: 4px #D2B48C solid;
-    font-family: "Luckiest Guy", cursive;
-    font-style: normal;
+body {
+    margin: 0;
+    padding: 30px 20px 60px;
+    min-height: 100vh;
+
+    background-color: #FFF8EC;
+
+    background-image:
+        radial-gradient(#EAD8BD 1px, transparent 1px);
+
+    background-size: 22px 22px;
+
+    color: #573825;
+    font-family: Georgia, serif;
+}
+
+
+/* ---------- PAGE TITLE ---------- */
+
+.title-flashcard {
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+
     text-align: center;
-    color: #924E3C;
-}
 
-.questionBox{
-    border-radius: 7px;
-    border: 3px brown solid;
-}
-
-.cards-box{
-    margin:auto;
-    align-items: center;
-    margin-bottom: 40px;
-    margin-top: 40px;
-}
-
-.answerText{
-    overflow-y: auto;
-}
-
-
-.question-card{
-    color: #DCA1A1;
-    background-color: beige;
-    padding: 25px;
-    width: 300px;
-    height: 200px;
-    overflow-y: auto;
-    overflow-x: auto;
-    border-radius: 10px;
-    margin: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 6px;
-    border: 10px #C2B280 solid;
-}
-
-.answer-card{
-    color: #CC5500;
-    background-color: beige;
-    padding: 25px;
-    width: 300px;
-    height: 200px;
-    overflow-y: auto;
-    overflow-x: auto;
-    border-radius: 10px;
-    margin: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 6px;
-    border: 10px #C2B280 solid;
-}
-
-.reveal-button{
-    padding: 5px;
-    width: 100px;
-    height: 50px;
-    border-radius: 8px;
-    border: 5px #C2B280 solid;
-    background-color: #E8E4C9;
-    color: #E2CB8D;
-    text-align: center;
-    font-size: 1rem;
-    font-family: "Rye", serif;
-    font-weight: 400;
-    font-style: normal;
-}
-
-.back-button{
-    padding: 5px;
-    width: 100px;
-    height: 50px;
-    border-radius: 8px;
-    border: 5px #C2B280 solid;
-    background-color: #E8E4C9;
-    color: #E2CB8D;
-    text-align: center;
-    font-size: 1rem;
-    font-family: "Rye", serif;
-    font-weight: 400;
-    font-style: normal;
-}
-
-.arrow_holder{
-    display: flex;
-    flex-direction: row;
-    margin: auto;
-    justify-content: center;
-    gap: 5px;
-    margin-top: 20px;
-}
-
-.arrow_image{
-    width: 40px;
-    height: 30px;
-    padding: 25px;
-    border-radius: 25px;
-    border: 4px beige solid
-    background-color: grey;
-}
-
-.homeButton{
-    display: block;
-    padding: 25px;
-    border-radius: 8px;
-    border: 5px #C9871D solid;
-    background-color: #C97054;
-    margin: auto;
-    margin-top: 75px;
-    align-items: center;
-    font-family: "Luckiest Guy", cursive;
-    font-weight: 400;
-    font-style: normal;
-    text-align: center;
-    color: #924E3C;
-    font-size: 1.2rem;
-}
-
-.title-flashcard{
-    font-size: 3.5rem;
-    text-align: center;
     font-family: "Cherry Cream Soda", system-ui;
     font-weight: 400;
-    font-style: normal;
+
+    color: #713F2B;
+
+    text-shadow:
+        3px 3px 0px #F2C9A5,
+        5px 5px 0px #E6A255;
+
+    margin: 20px auto 35px;
+
+    letter-spacing: 1px;
+
+    animation: welcomePop .7s ease-out;
 }
 
-.flash-card-intro-box{
+@keyframes welcomePop {
+    from {
+        opacity: 0;
+        transform: translateY(-15px) scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ---------- INTRODUCTION SECTION ---------- */
+
+.flash-card-intro-box {
     display: flex;
     flex-direction: column;
+
     align-items: center;
     justify-content: center;
+
     text-align: center;
+
+    gap: 20px;
 }
 
-.flash-explained{
-    width: 700px;
+.flash-card-intro-box img {
+    object-fit: cover;
+
+    border-radius: 24px;
+
+    border: 7px solid white;
+
+    box-shadow:
+        0 8px 0 #D9A875,
+        0 12px 25px rgba(91, 57, 35, .15);
+
+    transform: rotate(-2deg);
+
+    transition: transform .3s ease;
+}
+
+.flash-card-intro-box img:hover {
+    transform: rotate(2deg) scale(1.04);
+}
+
+.flash-explained {
+    width: min(700px, 95%);
+
+    padding: 30px 35px;
+
+    background: #F5DFC5;
+
+    border: 3px dashed #C78752;
+
+    border-radius: 22px;
+
+    color: #68432F;
+
+    font-family: Georgia, serif;
+
+    font-size: 1.05rem;
+
+    font-weight: normal;
+
+    line-height: 1.8;
+
+    box-shadow:
+        8px 8px 0 rgba(113, 63, 43, .10);
+
+    margin-bottom: 35px;
+}
+
+
+/* ---------- QUESTION SUBMISSION FORM ---------- */
+
+.ask-form {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 18px;
+
+    width: min(750px, 95%);
+
+    margin: 35px auto;
+
     padding: 30px;
-    background-color: #C78752;
-    border-radius: 7px;
-    border: 10px #FDE1C5 solid;
-    margin-bottom: 50px;
+
+    background: #D69A68;
+
+    border: 4px solid #A96842;
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 8px 0 #8E5637,
+        0 15px 30px rgba(91, 57, 35, .15);
 }
 
-/* Make sure to have the hide class after any mention of display since any display properties you add after hide can affect it*/
-.hide{
-    display: none;
+
+/* ---------- TEXT AREA ---------- */
+
+.questionBox {
+    width: 100%;
+
+    min-height: 200px;
+
+    padding: 18px;
+
+    resize: vertical;
+
+    border: 3px solid #B57A51;
+
+    border-radius: 14px;
+
+    background: #FFF9F0;
+
+    color: #573825;
+
+    font-family: Georgia, serif;
+
+    font-size: 1rem;
+
+    line-height: 1.6;
+
+    outline: none;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.questionBox:focus {
+    border-color: #713F2B;
+
+    box-shadow:
+        0 0 0 4px rgba(113, 63, 43, .15);
+}
+
+.questionBox::placeholder {
+    color: #AA8C73;
+}
+
+
+/* ---------- GENERAL BUTTON STYLING ---------- */
+
+.ask-button,
+.homeButton,
+.reveal-button,
+.back-button {
+
+    cursor: pointer;
+
+    font-family: "Luckiest Guy", cursive;
+
+    font-weight: 400;
+
+    letter-spacing: .5px;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background-color .2s ease;
+}
+
+
+/* ---------- SUBMIT BUTTON ---------- */
+
+.ask-button {
+    width: 150px;
+
+    padding: 13px;
+
+    border: 3px solid #A96842;
+
+    border-radius: 12px;
+
+    background: #FFF0D9;
+
+    color: #713F2B;
+
+    font-size: 1.2rem;
+
+    box-shadow:
+        0 5px 0 #A96842;
+}
+
+.ask-button:hover {
+    background: #FFF9EF;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 0 #A96842;
+}
+
+.ask-button:active {
+    transform: translateY(3px);
+
+    box-shadow:
+        0 2px 0 #A96842;
+}
+
+
+/* ==========================================
+   FLASHCARD DISPLAY AREA
+========================================== */
+
+
+/* ---------- CARDS CONTAINER ---------- */
+
+.cards-box {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 30px;
+
+    width: min(1000px, 95%);
+
+    margin: 40px auto;
+
+    padding: 25px;
+
+}
+
+
+/* ---------- QUESTION CARD ---------- */
+
+.question-card {
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    width: min(450px, 100%);
+
+    height: 330px;
+
+    padding: 25px;
+
+    margin: auto;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background: #FFF9F0;
+
+    color: #713F2B;
+
+    border: 5px solid #D69A68;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 0 #B77B4F,
+        0 14px 25px rgba(91, 57, 35, .12);
+
+    text-align: center;
+
+    font-family: Georgia, serif;
+
+    line-height: 1.6;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+
+}
+
+.question-card:hover {
+
+    transform: translateY(-5px) rotate(-1deg);
+
+    box-shadow:
+        0 13px 0 #B77B4F,
+        0 20px 30px rgba(91, 57, 35, .15);
+
+}
+
+
+/* ---------- ANSWER CARD ---------- */
+
+.answer-card {
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    width: min(450px, 100%);
+
+    height: 330px;
+
+    padding: 25px;
+
+    margin: auto;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background: #F5DFC5;
+
+    color: #573825;
+
+    border: 5px dashed #C78752;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 0 #A96842,
+        0 14px 25px rgba(91, 57, 35, .12);
+
+    text-align: center;
+
+    font-family: Georgia, serif;
+
+    line-height: 1.6;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+
+}
+
+.answer-card:hover {
+
+    transform: translateY(-5px) rotate(1deg);
+
+    box-shadow:
+        0 13px 0 #A96842,
+        0 20px 30px rgba(91, 57, 35, .15);
+
+}
+
+
+/* ---------- ANSWER TEXT ---------- */
+
+.answerText {
+    overflow-y: auto;
+
+    width: 100%;
+
+    line-height: 1.6;
+
+    color: #573825;
+}
+
+
+/* ==========================================
+   FLASHCARD INTERACTION BUTTONS
+========================================== */
+
+
+/* ---------- REVEAL BUTTON ---------- */
+
+.reveal-button {
+
+    width: 130px;
+
+    min-height: 50px;
+
+    padding: 10px 15px;
+
+    border-radius: 12px;
+
+    border: 3px solid #A96842;
+
+    background: #713F2B;
+
+    color: #FFF8EC;
+
+    text-align: center;
+
+    font-size: 1.1rem;
+
+    box-shadow:
+        0 5px 0 #48291C;
+
+}
+
+.reveal-button:hover {
+
+    background: #8E5637;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 0 #48291C;
+
+}
+
+.reveal-button:active {
+
+    transform: translateY(3px);
+
+    box-shadow:
+        0 2px 0 #48291C;
+
+}
+
+
+/* ---------- BACK BUTTON ---------- */
+
+.back-button {
+
+    width: 130px;
+
+    min-height: 50px;
+
+    padding: 10px 15px;
+
+    border-radius: 12px;
+
+    border: 3px solid #B77B4F;
+
+    background: #FFF0D9;
+
+    color: #713F2B;
+
+    text-align: center;
+
+    font-size: 1.1rem;
+
+    box-shadow:
+        0 5px 0 #B77B4F;
+
+}
+
+.back-button:hover {
+
+    background: #EBC49C;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 0 #B77B4F;
+
+}
+
+.back-button:active {
+
+    transform: translateY(3px);
+
+    box-shadow:
+        0 2px 0 #B77B4F;
+
+}
+
+
+/* ---------- ARROW NAVIGATION ---------- */
+
+.arrow_holder {
+
+    display: flex;
+
+    flex-direction: row;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin: 25px auto 0;
+
+}
+
+.arrow_image {
+
+    width: 65px;
+
+    height: 65px;
+
+    padding: 15px;
+
+    object-fit: contain;
+
+    border-radius: 18px;
+
+    border: 3px solid #D69A68;
+
+    background: #FFF0D9;
+
+    box-shadow:
+        0 5px 0 #B77B4F;
+
+    cursor: pointer;
+
+    transition:
+        transform .2s ease,
+        background-color .2s ease,
+        box-shadow .2s ease;
+
+}
+
+.arrow_image:hover {
+
+    background: #F5DFC5;
+
+    transform: translateY(-4px) scale(1.05);
+
+    box-shadow:
+        0 9px 0 #B77B4F;
+
+}
+
+.arrow_image:active {
+
+    transform: translateY(3px);
+
+    box-shadow:
+        0 2px 0 #B77B4F;
+
+}
+
+
+/* ---------- HOME BUTTON ---------- */
+
+.homeButton {
+
+    display: block;
+
+    margin: 60px auto 20px;
+
+    padding: 17px 35px;
+
+    border: 3px solid #A96842;
+
+    border-radius: 14px;
+
+    background: #C97054;
+
+    color: #FFF8EC;
+
+    font-size: 1.3rem;
+
+    box-shadow:
+        0 6px 0 #914D39;
+
+}
+
+.homeButton:hover {
+
+    background: #B95D45;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 0 #914D39;
+
+}
+
+.homeButton:active {
+
+    transform: translateY(3px);
+
+    box-shadow:
+        0 2px 0 #914D39;
+
+}
+
+
+/* ---------- FOCUS ACCESSIBILITY ---------- */
+
+button:focus-visible,
+textarea:focus-visible,
+.arrow_image:focus-visible {
+
+    outline: 3px solid #55745B;
+
+    outline-offset: 4px;
+
+}
+
+
+/* ---------- SCROLLBARS ---------- */
+
+.question-card::-webkit-scrollbar,
+.answer-card::-webkit-scrollbar,
+.answerText::-webkit-scrollbar {
+
+    width: 7px;
+
+}
+
+.question-card::-webkit-scrollbar-track,
+.answer-card::-webkit-scrollbar-track,
+.answerText::-webkit-scrollbar-track {
+
+    background: #F0E1CC;
+
+    border-radius: 10px;
+
+}
+
+.question-card::-webkit-scrollbar-thumb,
+.answer-card::-webkit-scrollbar-thumb,
+.answerText::-webkit-scrollbar-thumb {
+
+    background: #C78752;
+
+    border-radius: 10px;
+
+}
+
+
+/* ---------- HIDDEN ELEMENTS ---------- */
+
+.hide {
+    display: none !important;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px 10px 40px;
+    }
+
+    .title-flashcard {
+        font-size: 2.2rem;
+    }
+
+    .flash-explained {
+        padding: 20px;
+
+        font-size: .95rem;
+    }
+
+    .ask-form {
+        padding: 18px;
+    }
+
+    .questionBox {
+        min-height: 180px;
+    }
+
+    .cards-box {
+        padding: 10px;
+
+        gap: 25px;
+    }
+
+    .question-card,
+    .answer-card {
+        width: 100%;
+
+        max-width: 350px;
+
+        height: 220px;
+    }
+
+    .arrow_holder {
+        gap: 12px;
+    }
+
+    .arrow_image {
+        width: 55px;
+        height: 55px;
+        padding: 12px;
+    }
+
 }
