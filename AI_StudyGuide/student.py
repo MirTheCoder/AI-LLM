@@ -3,6 +3,7 @@
 from AI import chat_with_teacher, flash_card_content,quiz_content
 from flask import Flask, render_template, jsonify, request, redirect
 import os
+from fpdf import FPDF
 
 app = Flask(__name__) #Needed to set up the actual app
 groq_api_key = os.environ.get("GROQ_API_KEY")
@@ -73,9 +74,43 @@ def getQuizContent():
         except Exception as e:
             return jsonify({"message": str(e), "status": 400, "success": False})
 
+#We will use this function as a way to generate pdfs for the user by taking the AI's response to the users prompt and turning it into a string
+def create_cheat_sheet(filename, document_title, sections) -> str:
+    content = None
+    pdf = FPDF() #Needed to begin creating the pdf
+    pdf.set_auto_page_break(auto=True, margin=15) #Auto generates or adds a page for us when we get near the end
+    pdf.add_page() #Starts us off on our first page
 
+    pdf.set_font('Courier', style="", size=18) #Sets the font size for us
 
+    pdf.multi_cell(0, 10, text=document_title, border=0, align="C", fill=False) #This will tell our function to automatically move the text down to the next line if it reaches the far right end
+    pdf.ln(6) #Spacing between lines
 
+    for section in sections:
+        heading = section.get("heading", "")
+        content = section.get("content", "")
+
+        #Needed to replace certain brackets within the AI's response with brackets that the font style supports
+        for old, new in [("’", "'"), ("‘", "'"), ("“", '"'), ("”", '"'), ("—", "-"), ("–", "-")]:
+            heading = heading.replace(old, new)
+            content = content.replace(old, new)
+
+        if heading:
+            pdf.set_font("Helvetica", style="BU", size=14) #Size 14, font is Helvetica, and its Bold plus Underline
+            pdf.multi_cell(0, 8, text=heading) #a width of zero tells our code to keep the line going until we get to the far right of the page
+            pdf.ln(1)
+
+        if content:
+            pdf.set_font("times", size=12)
+            pdf.multi_cell(0, 6, text=content)
+            pdf.ln(4.23)
+
+        if not filename.endswith(".pdf"):
+            filename += ".pdf"
+
+        pdf.output(filename)
+
+    pdf.output("Cheat_Sheet.pdf")
 
 
 if __name__ == "__main__": #Run only if launched from this terminal

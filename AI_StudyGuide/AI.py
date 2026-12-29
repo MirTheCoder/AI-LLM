@@ -3,6 +3,7 @@ from groq import BaseModel, Groq #Lets us talk to the Groq AI models
 import os
 import groq
 import json
+from fpdf import FPDF
 
 load_dotenv() #Needed in order to load our .env file
 
@@ -41,7 +42,7 @@ def chat_with_teacher(prompt, role="You are a helpful tutor that will help stude
     return response.choices[0].message.content
 
 
-# We are creating a function that will allow users to send requests to our groq API in order for it to teach them.
+# We are creating a function that will allow users to send requests to our groq API in order to create flash cards
 def flash_card_content(prompt):
 
     #This will allow us to control how our AI will respond to the users prompts
@@ -82,7 +83,7 @@ def flash_card_content(prompt):
         return {"success": False, "message": f"An error occurred: {e}"}
 
 
-# We are creating a function that will allow users to send requests to our groq API in order for it to teach them.
+# This function formats the AI to give us quiz questions as a response
 def quiz_content(prompt):
     # This will allow us to control how our AI will respond to the users prompts
     system_role = """You are a quiz maker for a study website. The user will give you a topic, a question, or study notes.
@@ -90,7 +91,7 @@ def quiz_content(prompt):
                         Rules:
                         - Make 5 questions, unless the user asks for a different number.
                         - For each question, I want it to be multiple choice, and I want you to give them at least three choices
-                        - If the topic is broad, cover its most important introductory concepts, one per card.
+                        - If the topic is broad, cover its most important introductory concepts
                         - If the user gives notes, only use facts from those notes.
                         - Keep questions clear and answers to 1-2 sentences.
                         - I also want you to add an answer status to each question you return as well, but I want you to set it to "pending" as shown below
@@ -116,6 +117,91 @@ def quiz_content(prompt):
             ],
             # This tells the AI to send us its answers/response in JSON format
             response_format={"type": "json_object"}
+        )
+
+        # loads the JSON data into our cards variable
+        cards = json.loads(response.choices[0].message.content)["cards"]
+        return {"success": True,
+                "content": cards}  # Return the list of question and answer so that we can create cards out of them
+
+    # This will handle any rate limit issues that we run into
+    except groq.RateLimitError:
+        return {"success": False, "message": "Rate limit exceeded, please try again later."}
+        print("Sorry, but you have reached your API requests limit. Please try again later.")
+    # This will handle any other issues/errors that arise
+    except Exception as e:
+        print(f"An error occurred: {e}")
+        return {"success": False, "message": f"An error occurred: {e}"}
+
+
+#We will use this to describe to our AI how to use the function
+tools = [
+    {
+      "type": "function",
+      "function": {
+        "name": "create_cheat_sheet",
+        "description": "Creates a cheat sheet pdf for users that consist of a title, headers, and content",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string",
+              "description": "States the name of the document"
+            },
+            "document_title": {
+              "type": "string",
+              "description": "The title we will put at the topic of the pdf document when we write into it"
+            },
+            "sections": {
+                        "type": "array",
+                        "description": "Ordered list of document sections",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "heading": {
+                                    "type": "string",
+                                    "description": "Subheading for this section"
+                                },
+                                "content": {
+                                    "type": "string",
+                                    "description": "Paragraph text for this section"
+                                }
+                            },
+                            "required": ["heading", "content"]
+                }
+            }
+          },
+          "required": ["location"]
+        }
+      }
+    }
+  ]
+
+
+# We are creating a function that will allow users to send requests to our groq API in order for it to teach them.
+def cheat_sheet(prompt):
+    # This will allow us to control how our AI will respond to the users prompts
+    system_role = """You are a quiz maker for a study website. The user will give you a topic, a question, or study notes.
+
+                        Rules:
+                        - You are to create a pdf cheat sheet that contains helpful overview and content pertaining to what the user prompts
+                        - Format the cheat sheet to be really helpful, like imagine you are making a cheat sheet for a test
+                        - If the topic is broad, cover its most important introductory and basic concepts
+                        - If the user gives notes, only use facts from those notes.
+                        - go in depth, but keep it to a one page maximum unless the user says otherwise
+                        - I also want you to add an answer status to each question you return as well, but I want you to set it to "pending" as shown below
+                        - Return an empty response if the users prompt is gibberish or there is nothing to provide for their prompt
+                        """
+
+    try:
+        response = client.chat.completions.create(
+            model="openai/gpt-oss-120b",  # the model that generates the flashcards
+            messages=[
+                {"role": "system", "content": system_role},  # how the AI should behave
+                {"role": "user", "content": prompt}  # what the user typed
+            ],
+            tools=tools,
+            tool_choice="auto"
         )
 
         # loads the JSON data into our cards variable

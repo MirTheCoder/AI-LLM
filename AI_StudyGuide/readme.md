@@ -8,3 +8,9 @@ required packages
 - google
 - google-genai
 - dotenv
+- fpdf
+
+
+Useful Links
+-FPDF: https://www.youtube.com/watch?v=q70xzDG6nls&list=PLfkIpVYbmvlQ2aKX8XCQ_6pPTuxEtpJ-Z
+-groq tool schema guide: https://console.groq.com/docs/tool-use/overview
