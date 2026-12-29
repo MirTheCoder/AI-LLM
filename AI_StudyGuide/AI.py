@@ -122,7 +122,7 @@ def quiz_content(prompt):
         # loads the JSON data into our cards variable
         cards = json.loads(response.choices[0].message.content)["cards"]
         return {"success": True,
-                "content": cards}  # Return the list of question and answer so that we can create cards out of them
+                "content": cards}  # Return the list of questions and answers so that we can use it to create a quiz
 
     # This will handle any rate limit issues that we run into
     except groq.RateLimitError:
@@ -171,7 +171,7 @@ tools = [
                 }
             }
           },
-          "required": ["location"]
+          "required": ["filename", "document_title", "sections"] #This lets our AI know exactly which fields our parameters for our function require
         }
       }
     }
@@ -181,17 +181,8 @@ tools = [
 # We are creating a function that will allow users to send requests to our groq API in order for it to teach them.
 def cheat_sheet(prompt):
     # This will allow us to control how our AI will respond to the users prompts
-    system_role = """You are a quiz maker for a study website. The user will give you a topic, a question, or study notes.
-
-                        Rules:
-                        - You are to create a pdf cheat sheet that contains helpful overview and content pertaining to what the user prompts
-                        - Format the cheat sheet to be really helpful, like imagine you are making a cheat sheet for a test
-                        - If the topic is broad, cover its most important introductory and basic concepts
-                        - If the user gives notes, only use facts from those notes.
-                        - go in depth, but keep it to a one page maximum unless the user says otherwise
-                        - I also want you to add an answer status to each question you return as well, but I want you to set it to "pending" as shown below
-                        - Return an empty response if the users prompt is gibberish or there is nothing to provide for their prompt
-                        """
+    system_role = """You are a helpful teaching assistant that helps to create a cheat sheet that students can refer to during their test and exams,
+                    I also have provided you with a tool that will help write the document out for you as well"""
 
     try:
         response = client.chat.completions.create(
@@ -204,10 +195,10 @@ def cheat_sheet(prompt):
             tool_choice="auto"
         )
 
-        # loads the JSON data into our cards variable
-        cards = json.loads(response.choices[0].message.content)["cards"]
+        # loads the JSON data into our material variable
+        material = json.loads(response.choices[0].message.content)
         return {"success": True,
-                "content": cards}  # Return the list of question and answer so that we can create cards out of them
+                "content": material}  # We will return the json data back to our student.py function so that the response can be used to create a cheat sheet
 
     # This will handle any rate limit issues that we run into
     except groq.RateLimitError:
