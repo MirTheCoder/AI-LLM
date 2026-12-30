@@ -1,0 +1,263 @@
+.cheat-welcome {
+    text-align: center;
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+
+    font-family: "Cherry Cream Soda", system-ui;
+    font-weight: 400;
+
+    color: #713F2B;
+
+    text-shadow:
+        3px 3px 0px #F2C9A5,
+        5px 5px 0px #E6A255;
+
+    margin: 20px auto 35px;
+    letter-spacing: 1px;
+
+    animation: welcomePop 0.7s ease-out;
+}
+
+@keyframes welcomePop {
+    from {
+        opacity: 0;
+        transform: translateY(-15px) scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.cheat-sheet-intro-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 20px;
+}
+
+.cheat-sheet-intro-box img {
+    object-fit: cover;
+    border-radius: 24px;
+
+    border: 7px solid white;
+
+    box-shadow:
+        0 8px 0 #D9A875,
+        0 12px 25px rgba(91, 57, 35, .15);
+
+    transform: rotate(-2deg);
+    transition: transform .3s ease;
+}
+
+.cheat-sheet-intro-box img:hover {
+    transform: rotate(2deg) scale(1.04);
+}
+
+.cheat-explained {
+    width: min(700px, 95%);
+    padding: 30px 35px;
+
+    background: #F5DFC5;
+
+    border: 3px dashed #C78752;
+    border-radius: 22px;
+
+    color: #68432F;
+
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: normal;
+    line-height: 1.8;
+
+    box-shadow: 8px 8px 0 rgba(113, 63, 43, .10);
+
+    margin-bottom: 35px;
+}
+
+.ask-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+
+    width: min(750px, 95%);
+    margin: 35px auto;
+
+    padding: 30px;
+
+    background: #D69A68;
+
+    border: 4px solid #A96842;
+    border-radius: 22px;
+
+    box-shadow:
+        0 8px 0 #8E5637,
+        0 15px 30px rgba(91, 57, 35, .15);
+}
+
+.ask-button,
+.homeButton,
+.button-list button,
+.button-box button {
+
+    cursor: pointer;
+
+    font-family: "Luckiest Guy", cursive;
+    font-weight: 400;
+    letter-spacing: .5px;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background-color .2s ease;
+}
+
+.ask-button {
+    width: 150px;
+    padding: 13px;
+
+    border: 3px solid #A96842;
+    border-radius: 12px;
+
+    background: #FFF0D9;
+    color: #713F2B;
+
+    font-size: 1.2rem;
+
+    box-shadow: 0 5px 0 #A96842;
+}
+
+.ask-button:hover {
+    background: #FFF9EF;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 #A96842;
+}
+
+.ask-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #A96842;
+}
+
+.homeButton {
+    display: block;
+
+    margin: 60px auto 20px;
+
+    padding: 17px 35px;
+
+    border: 3px solid #A96842;
+    border-radius: 14px;
+
+    background: #C97054;
+    color: #FFF8EC;
+
+    font-size: 1.3rem;
+
+    box-shadow: 0 6px 0 #914D39;
+}
+
+.homeButton:hover {
+    background: #B95D45;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 0 #914D39;
+}
+
+.homeButton:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #914D39;
+}
+
+.questionBox {
+    width: 100%;
+    min-height: 200px;
+
+    padding: 18px;
+
+    resize: vertical;
+
+    border: 3px solid #B57A51;
+    border-radius: 14px;
+
+    background: #FFF9F0;
+    color: #573825;
+
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    line-height: 1.6;
+
+    outline: none;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.questionBox:focus {
+    border-color: #713F2B;
+    box-shadow: 0 0 0 4px rgba(113, 63, 43, .15);
+}
+
+.questionBox::placeholder {
+    color: #AA8C73;
+}
+
+.questionBox:focus {
+    border-color: #713F2B;
+    box-shadow: 0 0 0 4px rgba(113, 63, 43, .15);
+}
+
+.questionBox::placeholder {
+    color: #AA8C73;
+}
+
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px 10px 40px;
+    }
+
+    .cheat-welcome {
+        font-size: 2.2rem;
+    }
+
+    .cheat-explained {
+        padding: 20px;
+        font-size: .95rem;
+    }
+
+    .ask-form {
+        padding: 18px;
+    }
+
+    .questionBox {
+        min-height: 180px;
+    }
+
+    .questionBox {
+    width: 100%;
+    min-height: 200px;
+
+    padding: 18px;
+
+    resize: vertical;
+
+    border: 3px solid #B57A51;
+    border-radius: 14px;
+
+    background: #FFF9F0;
+    color: #573825;
+
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    line-height: 1.6;
+
+    outline: none;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}

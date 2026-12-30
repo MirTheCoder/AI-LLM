@@ -74,6 +74,10 @@ def getQuizContent():
         except Exception as e:
             return jsonify({"message": str(e), "status": 400, "success": False})
 
+@app.route("/cheat-sheet")
+def cheatSheet():
+    return render_template("cheat_sheet.html")
+
 #We will use this function as a way to generate pdfs for the user by taking the AI's response to the users prompt and turning it into a string
 def create_cheat_sheet(filename, document_title, sections) -> str:
     content = None

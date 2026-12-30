@@ -2,6 +2,7 @@
 let askForm = document.getElementById('ask-form');
 let flash = document.getElementById('flash-card-button')
 let quiz = document.getElementById('quiz-button')
+let cheat = document.getElementById('cheat-button')
 
 //We are adding a listener here that will allow us to obtain the users questions
 /*askForm.addEventListener('submit', async (e) => {
@@ -46,4 +47,8 @@ flash.addEventListener('click', () => {
 
 quiz.addEventListener('click', () => {
     window.location.href = '/quiz';
+})
+
+cheat.addEventListener('click', () => {
+    window.location.href = '/cheat-sheet';
 })
