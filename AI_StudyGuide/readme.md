@@ -8,7 +8,7 @@ required packages
 - google
 - google-genai
 - dotenv
-- fpdf
+- fpdf2 (latest version) 
 
 
 Useful Links

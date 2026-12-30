@@ -1,8 +1,10 @@
+import sys
 from dotenv import load_dotenv
 from groq import BaseModel, Groq #Lets us talk to the Groq AI models
 import os
 import groq
 import json
+
 from fpdf import FPDF
 
 load_dotenv() #Needed in order to load our .env file
@@ -182,7 +184,20 @@ tools = [
 def cheat_sheet(prompt):
     # This will allow us to control how our AI will respond to the users prompts
     system_role = """You are a helpful teaching assistant that helps to create a cheat sheet that students can refer to during their test and exams,
-                    I also have provided you with a tool that will help write the document out for you as well"""
+                    I also have provided you with a tool that will help write the document out for you as well. Always use that tool  to create the
+                    cheat sheet
+                    
+                    
+                    The text is printed directly into a PDF, so write PLAIN TEXT only:
+                    - No LaTeX (no backslashes, \\( \\), \\[ \\], or & alignment).
+                    - No Markdown (no **, *, # or tables).
+                    - Write math with keyboard characters: A * x = b, m x n, c_ij, M^(-1), !=, ->
+                    - Write each matrix row on its own line, padded with spaces so columns line up:
+                      A = [ 2   1  -1]
+                          [-3  -1   2]
+                          [-2   1   2]
+                    - Present comparisons as bulleted lines instead of tables.
+                    """
 
     try:
         response = client.chat.completions.create(
@@ -196,14 +211,22 @@ def cheat_sheet(prompt):
         )
 
         # loads the JSON data into our material variable
-        material = json.loads(response.choices[0].message.content)
-        return {"success": True,
-                "content": material}  # We will return the json data back to our student.py function so that the response can be used to create a cheat sheet
+        material = response.choices[0].message
+
+        #Because we are using a tool call for this, the message content may be found in tool calls rather than message.content
+        if material.tool_calls:
+            # The arguments arrive as a JSON string, so parse them into a dict
+            args = json.loads(material.tool_calls[0].function.arguments)
+            return {"success": True, "content": args}
+
+            # This is in case the model fades the tool call and just responds in plain text
+        return {"success": False, "message": material.content or "No content returned."}
+        # We will return the json data back to our student.py function so that the response can be used to create a cheat sheet
 
     # This will handle any rate limit issues that we run into
     except groq.RateLimitError:
-        return {"success": False, "message": "Rate limit exceeded, please try again later."}
         print("Sorry, but you have reached your API requests limit. Please try again later.")
+        return {"success": False, "message": "Rate limit exceeded, please try again later."}
     # This will handle any other issues/errors that arise
     except Exception as e:
         print(f"An error occurred: {e}")
