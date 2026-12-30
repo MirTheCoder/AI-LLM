@@ -39,7 +39,7 @@ askForm.addEventListener('submit', async (e) => {
          const link = await fetch(dataUrl);
          let blob = await link.blob();
          if(urlRoute){
-            URL.revokeObjectURL(currentPdfUrl); //Assures that we don't stock up pdf data within our cpu memory
+            URL.revokeObjectURL(urlRoute); //Assures that we don't stock up pdf data within our cpu memory
          }
          urlRoute = URL.createObjectURL(blob);
          pdfFrame.src = urlRoute;
