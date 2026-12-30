@@ -99,9 +99,7 @@
 }
 
 .ask-button,
-.homeButton,
-.button-list button,
-.button-box button {
+.homeButton button {
 
     cursor: pointer;
 
@@ -213,6 +211,192 @@
     color: #AA8C73;
 }
 
+.overlay {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    background: rgba(47, 30, 21, 0.72);
+    backdrop-filter: blur(8px);
+
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.3s ease;
+}
+
+.overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+/* =========================================
+   PDF POPUP
+========================================= */
+
+.popup {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    gap: 18px;
+
+    box-sizing: border-box;
+
+    width: min(850px, 95%);
+    max-height: 90vh;
+
+    padding: 22px;
+
+    background: #FFF8EC;
+
+    border: 5px solid #D69A68;
+    border-radius: 25px;
+
+    box-shadow:
+        0 10px 0 #8E5637,
+        0 25px 60px rgba(0, 0, 0, 0.3);
+
+    transform: scale(0.85) translateY(20px);
+
+    transition: transform 0.3s ease;
+}
+
+.overlay.active .popup {
+    transform: scale(1) translateY(0);
+}
+
+
+/* =========================================
+   PDF FRAME
+========================================= */
+
+.pdf-frame {
+    display: block;
+
+    width: 100%;
+    height: 65vh;
+
+    min-height: 300px;
+    max-height: 650px;
+
+    background-color: #FFFFFF;
+
+    border: 4px solid #C78752;
+    border-radius: 14px;
+
+    box-shadow:
+        inset 0 0 8px rgba(74, 42, 24, 0.12),
+        0 5px 12px rgba(74, 42, 24, 0.15);
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   POPUP BUTTON CONTAINER
+========================================= */
+
+.button-box {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 18px;
+
+    width: 100%;
+    padding: 5px;
+}
+
+
+/* =========================================
+   DOWNLOAD AND CLOSE BUTTONS
+========================================= */
+
+.button-box button {
+    min-width: 130px;
+
+    padding: 13px 20px;
+
+    border-radius: 10px;
+
+    border: 3px solid #D2B48C;
+
+    background-color: #FFF0D8;
+
+    color: #924E3C;
+
+    font-family: "Luckiest Guy", cursive;
+
+    font-size: 1.15rem;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 0 #A96D43;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+/* Download button */
+
+#downloadSheet {
+    background-color: #EADDCA;
+    border-color: #C78752;
+}
+
+#downloadSheet:hover {
+    background-color: #F5DFC5;
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 0 #A96D43;
+}
+
+
+/* Close button */
+
+#closePopup {
+    background-color: #E9B6A1;
+    border-color: #C78752;
+}
+
+#closePopup:hover {
+    background-color: #F0C7B4;
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 0 #A96D43;
+}
+
+
+/* Button press animation */
+
+.button-box button:active {
+    transform: translateY(3px);
+
+    box-shadow: 0 2px 0 #A96D43;
+}
+
+.hide{
+    display: none;
+}
+
+
+
 
 @media (max-width: 600px) {
 
@@ -235,6 +419,10 @@
 
     .questionBox {
         min-height: 180px;
+    }
+
+    .popup {
+        padding: 5px;
     }
 
     .questionBox {

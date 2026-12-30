@@ -9,6 +9,8 @@ required packages
 - google-genai
 - dotenv
 - fpdf2 (latest version) 
+- pymongo
+- GridFS(Comes with the pymongo, so you don't actually have to install it, just import it)
 
 
 Useful Links

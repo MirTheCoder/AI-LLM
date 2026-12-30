@@ -1,10 +1,11 @@
 #We want to import the chat with teach function so that users can chat with the AI and get studying assistance
 
 from AI import chat_with_teacher, flash_card_content,quiz_content, cheat_sheet
-from flask import Flask, render_template, jsonify, request, redirect
+from flask import Flask, render_template, jsonify, request, redirect, Response
 import os
 from fpdf import FPDF
 import re
+import base64
 
 app = Flask(__name__) #Needed to set up the actual app
 groq_api_key = os.environ.get("GROQ_API_KEY")
@@ -46,7 +47,7 @@ def clean(text):
 
 
 #We will use this function as a way to generate pdfs for the user by taking the AI's response to the users prompt and turning it into a string
-def create_cheat_sheet(filename, document_title, sections) -> str:
+def create_cheat_sheet(filename, document_title, sections):
     try:
         pdf = FPDF() #Needed to begin creating the pdf
         pdf.set_auto_page_break(auto=True, margin=15) #Auto generates or adds a page for us when we get near the end
@@ -74,8 +75,12 @@ def create_cheat_sheet(filename, document_title, sections) -> str:
 
             if not filename.endswith(".pdf"):
                 filename += ".pdf"
+
+        pdf_bytes = bytes(pdf.output()) #Will will store our pdf in memory in order to send it directly to our mongodb
+        encoded_bytes = base64.b64encode(pdf_bytes).decode('utf-8')
+        return {"data": encoded_bytes, "filename": filename} #Send back the encoded bytes and filename
             #We will for now save it locally to a folder within our system
-        pdf.output(f"cheat_sheet_docs/{filename}")
+        #pdf.output(f"cheat_sheet_docs/{filename}")
     except Exception as e:
         print(f"Error while trying to create the pdf cheat sheet: {e}") #Allows us to see what the problem is if a problem arises
         return e
@@ -158,17 +163,17 @@ def getPdfMaterial():
             material = cheat_sheet(question)
             content = material.get("content")
             #We will call the function and fill it with the data we got from our AI
-            create_cheat_sheet(content.get("filename"), content.get("document_title"), content.get("sections"))
+            file = create_cheat_sheet(content.get("filename"), content.get("document_title"), content.get("sections"))
             #if (material.get("success")):
                 #print(f"Material content: {material.get("content")}")
                 #return jsonify({"success": True, "status": 200, "message": material.get("content")})
             #elif (not material.get("success")):
                 #print(material.message)  # Just so that we can view the issue at hand
                 #return jsonify({"success": False, "status": 400, "message": material.get("message")})
-            return jsonify({"success": True, "status": 200, "message":"It worked"})
+            return jsonify({"success": True,"status": 200,"bytes": file.get("data"), "filename": file.get("filename")}) #Sending our pdf data to our frontend via base64 encoding, also sending the file name as well
         #
         except Exception as e:
-            print("Error while trying to call the function that creates the cheat_sheet_pdf")
+            print("Error while trying to call the function that creates the cheat_sheet_pdf: ", e)
             return jsonify({"success": True, "status": 200, "message":"It worked"})
             #return jsonify({"message": str(e), "status": 400, "success": False})
 
