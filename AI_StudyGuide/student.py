@@ -25,6 +25,7 @@ def search():
     try:
         prompt = request.form["question"]
         refined_prompt = video_search(prompt)
+        print("AI's prompt summary: ", refined_prompt)  # I just want to see some of AI's summaries
 
         content = (refined_prompt.get("content") or {}) if refined_prompt.get("success") else {}
         query = content.get("query")
@@ -147,4 +148,4 @@ def getPdfMaterial():
 
 
 if __name__ == "__main__": #Run only if launched from this terminal
-    app.run(host="0.0.0.0", port=4000)
+    app.run(debug=True, host="0.0.0.0", port=4000)
