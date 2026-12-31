@@ -448,4 +448,5 @@
     transition:
         border-color .25s ease,
         box-shadow .25s ease;
+    }
 }
