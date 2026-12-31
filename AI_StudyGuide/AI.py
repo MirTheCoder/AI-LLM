@@ -176,6 +176,22 @@ tools = [
           "required": ["filename", "document_title", "sections"] #This lets our AI know exactly which fields our parameters for our function require
         }
       }
+    },
+
+    {
+        "type": "function",
+        "function": {
+            "name": "web_search",
+            "description": "Search the web for the latest videos on a topic",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string", "description": "search query for videos"},
+                    "max_results": {"type": "integer", "description": "The maximum number of results that will be returned from the search"}
+                },
+                "required": ["query"]
+            }
+        }
     }
   ]
 
@@ -214,6 +230,52 @@ def cheat_sheet(prompt):
         material = response.choices[0].message
 
         #Because we are using a tool call for this, the message content may be found in tool calls rather than message.content
+        if material.tool_calls:
+            # The arguments arrive as a JSON string, so parse them into a dict
+            args = json.loads(material.tool_calls[0].function.arguments)
+            return {"success": True, "content": args}
+
+            # This is in case the model fades the tool call and just responds in plain text
+        return {"success": False, "message": material.content or "No content returned."}
+        # We will return the json data back to our student.py function so that the response can be used to create a cheat sheet
+
+    # This will handle any rate limit issues that we run into
+    except groq.RateLimitError:
+        print("Sorry, but you have reached your API requests limit. Please try again later.")
+        return {"success": False, "message": "Rate limit exceeded, please try again later."}
+    # This will handle any other issues/errors that arise
+    except Exception as e:
+        print(f"An error occurred: {e}")
+        return {"success": False, "message": f"An error occurred: {e}"}
+
+
+# We are creating a function in which teh AI will help  users find resources (preferably YouTube videos) to provide them with video lessons
+#and deeper aid
+def video_search(prompt):
+    # This will allow us to control how our AI will respond to the users prompts
+    system_role = """
+                    You are a helpful study buddy that is going to help users find videos and resources to help them studya s well
+                    for their exams. Use the "web_search" tool to do this, and take the prompt the user gives and condense it/summarize it 
+                    into a short search query. Try to make the search query as optimal as possible for the best possible results. Also feel
+                    free to edit the query as you see fit in order to get the video results that you think would best help aid the child in
+                    their studies. 
+                    """
+
+    try:
+        response = client.chat.completions.create(
+            model="openai/gpt-oss-120b",  # the model that generates the flashcards
+            messages=[
+                {"role": "system", "content": system_role},  # how the AI should behave
+                {"role": "user", "content": prompt}  # what the user typed
+            ],
+            tools=tools,
+            tool_choice="auto"
+        )
+
+        # loads the JSON data into our material variable
+        material = response.choices[0].message
+
+        # Because we are using a tool call for this, the message content may be found in tool calls rather than message.content
         if material.tool_calls:
             # The arguments arrive as a JSON string, so parse them into a dict
             args = json.loads(material.tool_calls[0].function.arguments)

@@ -65,6 +65,159 @@
     margin-bottom: 35px;
 }
 
+/* ---------- QUESTION SUBMISSION FORM ---------- */
+
+.ask-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+
+    width: min(750px, 95%);
+    margin: 35px auto;
+
+    padding: 30px;
+
+    background: #D69A68;
+
+    border: 4px solid #A96842;
+    border-radius: 22px;
+
+    box-shadow:
+        0 8px 0 #8E5637,
+        0 15px 30px rgba(91, 57, 35, .15);
+}
+
+.questionBox {
+    width: 100%;
+    min-height: 200px;
+
+    padding: 18px;
+
+    resize: vertical;
+
+    border: 3px solid #B57A51;
+    border-radius: 14px;
+
+    background: #FFF9F0;
+    color: #573825;
+
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    line-height: 1.6;
+
+    outline: none;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.questionBox:focus {
+    border-color: #713F2B;
+    box-shadow: 0 0 0 4px rgba(113, 63, 43, .15);
+}
+
+.questionBox::placeholder {
+    color: #AA8C73;
+}
+
+
+/* ---------- GENERAL BUTTON STYLING ---------- */
+
+.ask-button,
+.homeButton,
+ {
+
+    cursor: pointer;
+
+    font-family: "Luckiest Guy", cursive;
+    font-weight: 400;
+    letter-spacing: .5px;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background-color .2s ease;
+}
+
+
+/* ---------- SUBMIT BUTTON ---------- */
+
+.ask-button {
+    width: 150px;
+    padding: 13px;
+
+    border: 3px solid #A96842;
+    border-radius: 12px;
+
+    background: #FFF0D9;
+    color: #713F2B;
+
+    font-size: 1.2rem;
+
+    box-shadow: 0 5px 0 #A96842;
+}
+
+.ask-button:hover {
+    background: #FFF9EF;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 #A96842;
+}
+
+.ask-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #A96842;
+}
+
+/* ---------- HOME BUTTON ---------- */
+
+.homeButton {
+    display: block;
+
+    margin: 60px auto 20px;
+
+    padding: 17px 35px;
+
+    border: 3px solid #A96842;
+    border-radius: 14px;
+
+    background: #C97054;
+    color: #FFF8EC;
+
+    font-size: 1.3rem;
+
+    box-shadow: 0 6px 0 #914D39;
+}
+
+.homeButton:hover {
+    background: #B95D45;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 0 #914D39;
+}
+
+.homeButton:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #914D39;
+}
+
+/* ---------- FOCUS ACCESSIBILITY ---------- */
+
+button:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #55745B;
+    outline-offset: 4px;
+}
+
+
+/* ---------- HIDDEN ELEMENTS ---------- */
+
+.hide {
+    display: none !important;
+}
+
+
+/* MEDIA REFACTORING */
 @media (max-width: 600px) {
 
     body {

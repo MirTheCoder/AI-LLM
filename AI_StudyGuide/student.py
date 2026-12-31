@@ -1,8 +1,8 @@
 #We want to import the chat with teach function so that users can chat with the AI and get studying assistance
 
-from AI import chat_with_teacher, flash_card_content,quiz_content, cheat_sheet
+from AI import chat_with_teacher, flash_card_content,quiz_content, cheat_sheet, video_search
 from flask import Flask, render_template, jsonify, request, redirect, Response
-from tools import clean, create_cheat_sheet
+from tools import clean, create_cheat_sheet, web_search
 import os
 from fpdf import FPDF
 import re
@@ -15,8 +15,36 @@ groq_api_key = os.environ.get("GROQ_API_KEY")
 #This will turn the LaTex that the AI sends back to us into plain text that we can easily read, we also need to change some quotation marks
 #to support our fonts that can't handle all unicode
 
+#We will use this function to first ask the AI for a more refined prompt and then use that prompt to search for video results via our function
+#That borrows duck go search engine
+@app.route("/get_videos",methods=["POST"])
 def search():
-    return "Hello World"
+    if request.method != "POST":
+        return jsonify({"success": False, "message": "Please send a POST request"}), 405
+
+    try:
+        prompt = request.form["question"]
+        refined_prompt = video_search(prompt)
+
+        content = (refined_prompt.get("content") or {}) if refined_prompt.get("success") else {}
+        query = content.get("query")
+
+        if not query:
+            return jsonify({"success": False, "message": "We were unable to get results, please try editing your search prompt"})
+
+        # Default to 10 if the user didn't ask for a specific number
+        max_results = content.get("max_results") or 10
+        searchResults = web_search(query, max_results)
+
+        if searchResults.get("success"):
+            return jsonify({"success": True, "results": searchResults.get("results")})
+
+        return jsonify({"success": False, "message": "We were unable to get results, please try again later"})
+
+    except Exception as e:
+        print("Error in function 'search' while trying to get the videos:", e)
+        return jsonify({"success": False, "message": "Something went wrong"}), 500
+
 
 #This will take us to our main page where students can chat with the AI
 @app.route("/")
@@ -30,6 +58,14 @@ def flashCard():
 @app.route("/quiz")
 def quiz():
     return render_template("quiz.html")
+
+@app.route("/cheat-sheet")
+def cheatSheet():
+    return render_template("cheat_sheet.html")
+
+@app.route("/videos")
+def videos():
+    return render_template("videos.html")
 
 
 #This is the route our frontend will call to submit users questions to the AI
@@ -83,10 +119,6 @@ def getQuizContent():
         except Exception as e:
             return jsonify({"message": str(e), "status": 400, "success": False})
 
-@app.route("/cheat-sheet")
-def cheatSheet():
-    return render_template("cheat_sheet.html")
-
 #This route will be used to call the AI to give us the content of the cheat sheet so that we can call our other function to generate the cheat sheet
 @app.route("/cheat-sheet-material", methods=["POST"])
 def getPdfMaterial():
@@ -115,4 +147,4 @@ def getPdfMaterial():
 
 
 if __name__ == "__main__": #Run only if launched from this terminal
-    app.run( debug=True, host="0.0.0.0", port=4000)
+    app.run(host="0.0.0.0", port=4000)

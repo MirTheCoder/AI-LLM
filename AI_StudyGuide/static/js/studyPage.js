@@ -3,7 +3,7 @@ let askForm = document.getElementById('ask-form');
 let flash = document.getElementById('flash-card-button')
 let quiz = document.getElementById('quiz-button')
 let cheat = document.getElementById('cheat-button')
-
+let video = document.getElementById('video-button')
 //We are adding a listener here that will allow us to obtain the users questions
 /*askForm.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -51,4 +51,8 @@ quiz.addEventListener('click', () => {
 
 cheat.addEventListener('click', () => {
     window.location.href = '/cheat-sheet';
+})
+
+video.addEventListener('click', () => {
+    window.location.href = '/videos';
 })

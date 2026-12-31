@@ -77,9 +77,24 @@ def create_cheat_sheet(filename, document_title, sections):
         print(f"Error while trying to create the pdf cheat sheet: {e}") #Allows us to see what the problem is if a problem arises
         return e
 
-#This will allow the AI to use duck duck go services to search for helpful results for the user to view and look at
+#This will allow the AI to use dux distributed global search to search for helpful results for the user to view and look at
 def web_search(query: str, max_results: int = 10):
-    with DDGS() as ddgs:
-        results = list(ddgs.news(query, max_results=max_results)) #Helps give us a list of results for our query
+    vidList = []
+    try:
+        with DDGS() as ddgs:
+            results = list(ddgs.videos(query, max_results=max_results)) #Helps give us a list of results for our query
+            for r in results:
+                val = {
+                    "title": r.get("title"),
+                    "description": r.get("description"),
+                    "embed_url": r.get("embed_url"),
+                    "published": r.get("published"),
+                    "publisher": r.get("publisher"),
+                    "uploader": r.get("uploader")
+                }
+                vidList.append(val)
 
-    return "Hello Sir"
+        return {"success": True, "results": vidList}
+    except Exception as e:
+        print("Error while trying to search for results: ", e)
+        return{"success": False, "message": "It did not work"}

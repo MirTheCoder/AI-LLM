@@ -13,7 +13,7 @@ required packages
 
 
 Useful Links
--FPDF: https://www.youtube.com/watch?v=q70xzDG6nls&list=PLfkIpVYbmvlQ2aKX8XCQ_6pPTuxEtpJ-Z
--groq tool schema guide: https://console.groq.com/docs/tool-use/overview
--Using groq for web search: https://youtu.be/6cIR8fXEgJk?si=0O3kmSbKQ27pQneX
--YouTube Search API: https://serpapi.com/youtube-search-api
+- FPDF: https://www.youtube.com/watch?v=q70xzDG6nls&list=PLfkIpVYbmvlQ2aKX8XCQ_6pPTuxEtpJ-Z
+- groq tool schema guide: https://console.groq.com/docs/tool-use/overview
+- Using groq for web search: https://youtu.be/6cIR8fXEgJk?si=0O3kmSbKQ27pQneX
+- YouTube Search API: https://serpapi.com/youtube-search-api
