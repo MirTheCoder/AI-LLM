@@ -15,9 +15,11 @@
     <div class="videos-intro-box">
         <img src="../static/images/cramjam.jpeg" width="240" height="210">
         <h2 class="videos-explained">
-        Welcome to CRAM CANVAS, here we provided students with a detailed cheat sheet that covers the essentials
-        that they can refer to during their exam and quiz days. All you need to do is upload your class notes, and we
-        will generate a pdf for you to help you ace that exam. To get started, please insert your class content down below
+        Welcome to VIVA-LA-VIDEO, here we help find video resources that you can watch in order to help you get a better handle of your
+        subject and the content in general. Our system scours the internet to ensure that we get you videos that will help you feel
+        confident and ready to pass that exam, test, or just to get more insight. Just type in the topic or thing you are struggling with
+        and I will take it from there. You can also indicate in the box below, the amount results you want back. Now without further ado,
+        take your first step into the world of VIVA-LA-VIDEO and let the videos enlighten your brain
         </h2>
     </div>
 
@@ -28,6 +30,7 @@
 
    <div class="overlay" id="video-overlay">
         <div class="popup" id="video-popup">
+            <h4 id="vidCount"></h4> <!-- This will let us know what video we are on-->
             <!-- Each popup will display a video along with elements pertaining to that video -->
             <iframe id="video">
 
@@ -49,7 +52,7 @@
                     <p id="uploader"></p>
                 </div>
             </div>
-            <h3 id="description"><u>Description:</u> </h3>
+            <h3 id="description">Description: </h3>
           <div class="button-box">
               <img src="../static/images/left_arrow.png" id="left" class="arrow">
               <button id="closePopup">Close</button>

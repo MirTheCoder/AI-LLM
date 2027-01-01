@@ -12,6 +12,9 @@ let uploader = document.getElementById('uploader')
 let description = document.getElementById('description')
 let closeVid = document.getElementById('closePopup')
 let buttonBox = document.getElementById('button-box')
+let leftClick = document.getElementById('left')
+let rightClick = document.getElementById('right')
+let vidCount = document.getElementById('vidCount')
 let videoList = null;
 let count = 0;
 
@@ -23,6 +26,15 @@ closeVid.addEventListener('click', () => {
     if(overlay.classList.contains('active')){
         overlay.classList.remove('active')
     }
+    video.src = ""; //This will ensure that the video does not keep playing even after the user closes out of the video popup
+})
+
+rightClick.addEventListener('click', (e) => {
+    switchVids(e);
+})
+
+leftClick.addEventListener('click', (e) => {
+    switchVids(e);
 })
 
 //This will call our function for the search results
@@ -52,23 +64,59 @@ askForm.addEventListener('submit', async (e) => {
 
 function displayVideo(vidList){
     //This will help format our date that we are receiving
-    let date = new Date(vidList[0].published)
-    let formatDate = date.toLocaleString('en-US', {
+    let date = formatDate(videoList[count].published)
+    title.textContent = `Video Title: ${vidList[count].title}`
+    published.textContent = `${date}`
+    publisher.textContent = `${vidList[count].publisher}`
+    uploader.textContent = `${vidList[count].uploader}`
+    description.textContent += vidList[count].description
+    video.src = vidList[count].url
+    vidCount.textContent = `${count + 1}/${vidList.length}` //This will allow users to see what video they are on and how many videos there are in total
+    overlay.classList.add('active')
+}
+
+//This function will handle the formatting of the publishing date of the video
+function formatDate(date){
+    let day = new Date(date)
+    let formatDate = day.toLocaleString('en-US', {
       month: 'short',
       day: 'numeric',
       year: 'numeric',
       hour: 'numeric',
       minute: '2-digit',
     });
-    title.textContent = `Video Title: ${vidList[0].title}`
-    published.textContent = `${formatDate}`
-    publisher.textContent = `${vidList[0].publisher}`
-    uploader.textContent = `${vidList[0].uploader}`
-    description.textContent += vidList[0].description
-    video.src = vidList[0].url
-    overlay.classList.add('active')
+    return formatDate
 }
 
-function switchVids(){
-
+// This function will handle the switching from video to video
+function switchVids(e){
+    let suspect = e.target.id
+    if(suspect == "right"){
+        //Adding a safety check to make sure that the user does not go too far right
+        if((count + 1) <= (videoList.length - 1)){
+            count++;
+            vidCount.textContent = `${count + 1}/${videoList.length}`
+            let date = formatDate(videoList[count].published)
+            title.textContent = `Video Title: ${videoList[count].title}`
+            published.textContent = `${date}`
+            publisher.textContent = `${videoList[count].publisher}`
+            uploader.textContent = `${videoList[count].uploader}`
+            description.textContent = "Description: " //This will assure that we don't have multiple descriptions at one time
+            description.textContent += videoList[count].description
+            video.src = videoList[count].url
+        }
+    } else {
+         if((count - 1) >= 0){
+            count--;
+            vidCount.textContent = `${count + 1}/${videoList.length}`
+            let date = formatDate(videoList[count].published)
+            title.textContent = `Video Title: ${videoList[count].title}`
+            published.textContent = `${date}`
+            publisher.textContent = `${videoList[count].publisher}`
+            uploader.textContent = `${videoList[count].uploader}`
+            description.textContent = "Description: " //This will assure that we don't have multiple descriptions at one time
+            description.textContent += videoList[count].description
+            video.src = videoList[count].url
+        }
+    }
 }
