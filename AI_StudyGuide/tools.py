@@ -87,7 +87,7 @@ def web_search(query: str, max_results: int = 10):
                 val = {
                     "title": r.get("title"),
                     "description": r.get("description"),
-                    "embed_url": r.get("embed_url"),
+                    "url": r.get("embed_url"),
                     "published": r.get("published"),
                     "publisher": r.get("publisher"),
                     "uploader": r.get("uploader")

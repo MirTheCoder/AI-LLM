@@ -23,6 +23,36 @@
         <button type="submit" class="ask-button">Submit</button>
     </form>
 
+   <div class="overlay" id="video-overlay">
+        <div class="popup" id="video-popup">
+            <!-- Each popup will display a video along with elements pertaining to that video -->
+            <iframe id="video" width="320px" height="400px">
+
+            </iframe>
+            <h2 class="vid-title" id="vid-title">Video Title</h2>
+            <div class="group">
+                <div class="section" id="published-section">
+                    <p>Published</p>
+                    <p id="published"></p>
+                </div>
+
+                <div class="section" id="publisher-section">
+                    <p>Published</p>
+                    <p id="publisher"></p>
+                </div>
+
+                <div class="section" id="uploader-section">
+                    <p>Published</p>
+                    <p id="uploader"></p>
+                </div>
+            </div>
+            <h3>Description: </h3>
+          <div class="button-box">
+              <button id="closePopup">Close</button>
+          </div>
+        </div>
+    </div>
+
     <button id="homeButton" type="button" class="homeButton">Home</button>
 <script src="../static/js/video.js"></script>
 </body>
