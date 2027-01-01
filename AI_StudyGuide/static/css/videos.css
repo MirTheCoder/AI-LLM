@@ -277,6 +277,8 @@ textarea:focus-visible {
     transform: scale(0.85) translateY(20px);
 
     transition: transform 0.3s ease;
+
+    overflow-y: auto;
 }
 
 .overlay.active .popup {
@@ -453,10 +455,56 @@ textarea:focus-visible {
 
     justify-content: center;
     align-items: center;
+    flex-direction: row;
+
+    gap: 10px;
 
     width: 100%;
 
     padding: 8px;
+}
+
+.arrow{
+    width: 60px;
+
+    height: 35px;
+
+    padding: 5px;
+
+    background-color: #E9B6A1;
+
+    border: 3px solid #C78752;
+
+    border-radius: 10px;
+
+    font-family: "Luckiest Guy", cursive;
+
+    font-size: 1.2rem;
+
+    color: #924E3C;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 0 #A96D43;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.arrow:hover{
+    background-color: #F0C7B4;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 0 #A96D43;
+}
+
+.arrow:active{
+    transform: translateY(3px);
+
+    box-shadow: 0 2px 0 #A96D43;
 }
 
 
@@ -465,9 +513,9 @@ textarea:focus-visible {
 ========================================= */
 
 #closePopup {
-    min-width: 140px;
+    width: 90px;
 
-    padding: 13px 22px;
+    padding: 13px 10px;
 
     background-color: #E9B6A1;
 
@@ -579,6 +627,11 @@ textarea:focus-visible {
     }
 
     #closePopup {
+        min-width: 70px;
+        font-size: 1rem;
+    }
+
+    .arrow {
         min-width: 120px;
         font-size: 1rem;
     }

@@ -11,6 +11,7 @@ let section3 = document.getElementById('uploader-section')
 let uploader = document.getElementById('uploader')
 let description = document.getElementById('description')
 let closeVid = document.getElementById('closePopup')
+let buttonBox = document.getElementById('button-box')
 let videoList = null;
 let count = 0;
 
@@ -18,7 +19,7 @@ homeButton.addEventListener('click', ()=>{
     window.location.href = "/";
 })
 
-closeVid.addEventListener('click', ()=>{
+closeVid.addEventListener('click', () => {
     if(overlay.classList.contains('active')){
         overlay.classList.remove('active')
     }
@@ -65,6 +66,9 @@ function displayVideo(vidList){
     uploader.textContent = `${vidList[0].uploader}`
     description.textContent += vidList[0].description
     video.src = vidList[0].url
-
     overlay.classList.add('active')
+}
+
+function switchVids(){
+
 }
