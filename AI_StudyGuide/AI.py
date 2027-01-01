@@ -259,7 +259,8 @@ def video_search(prompt):
                     When building a search query from the user's input:
                     1. Identify the core concept:
                        - For a direct question: Strip out filler words, greetings, and emotional context (e.g., "my brain is fried"). Extract the exact subject, topic, and specific concept being asked about.
-                       - For uploaded class notes, slides, or handouts: Ignore course numbers, slide headers, and administrative text. Identify the primary topic and the 1-2 most important or difficult concepts covered. If the notes cover multiple distinct topics, run separate focused searches rather than cramming everything into one query.
+                       - For uploaded class notes, slides, or handouts: Ignore course numbers, slide headers, and administrative text. Identify the primary topic and the 1-2 most important or difficult concepts covered.
+                       - If the topic is broad, just search for videos that relate to the core concepts of the topic or just search the topic if need be
                     2. Optimize the query for video/resource search:
                        - Keep each query concise (ideally 4-8 keywords).
                        - Include helpful learning modifiers when relevant (e.g., "explained", "visual intuition", "tutorial", "worked examples", "crash course", "no proofs").

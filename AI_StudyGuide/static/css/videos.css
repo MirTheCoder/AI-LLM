@@ -286,28 +286,223 @@ textarea:focus-visible {
 
 /* Close button */
 
+#video {
+    display: block;
+
+    width: min(100%, 760px);
+    height: 500px;
+
+    background: #2F1E15;
+
+    border: 5px solid #C78752;
+    border-radius: 16px;
+
+    box-shadow:
+        0 6px 0 #A96D43,
+        0 10px 20px rgba(74, 42, 24, 0.18);
+}
+
+
+/* =========================================
+   VIDEO TITLE
+========================================= */
+
+.vid-title {
+    width: 100%;
+
+    margin: 10px 0 0;
+
+    text-align: center;
+
+    font-family: "Cherry Cream Soda", cursive;
+
+    font-size: clamp(1.4rem, 3vw, 2rem);
+
+    font-weight: 400;
+
+    color: #892201;
+
+    text-shadow: 2px 2px 0 #E9B66B;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================
+   VIDEO INFORMATION GROUP
+========================================= */
+
+.group {
+    display: flex;
+    flex-direction: row;
+
+    justify-content: center;
+    align-items: stretch;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    width: 100%;
+
+    margin: 5px auto;
+}
+
+
+/* =========================================
+   INDIVIDUAL INFORMATION SECTIONS
+========================================= */
+
+.section {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    flex: 1;
+    min-width: 150px;
+
+    padding: 15px;
+
+    background-color: #F5DFC5;
+
+    border: 3px dashed #C78752;
+    border-radius: 14px;
+
+    text-align: center;
+
+    box-shadow: 0 4px 0 #D6B18C;
+
+    transition: transform 0.2s ease;
+}
+
+.section:hover {
+    transform: translateY(-3px);
+}
+
+
+/* Information labels */
+
+.section p:first-child {
+    margin: 0;
+
+    font-family: "Luckiest Guy", cursive;
+
+    font-size: 1.05rem;
+
+    color: #924E3C;
+}
+
+
+/* Actual information */
+
+.section p:last-child {
+    margin: 0;
+
+    font-family: "IBM Plex Serif", serif;
+
+    font-size: 0.95rem;
+
+    font-weight: 500;
+
+    color: #593B2B;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   VIDEO DESCRIPTION
+========================================= */
+
+#description {
+    width: 100%;
+
+    margin: 5px 0;
+
+    padding: 8px;
+
+    background-color: #F5DFC5;
+
+    border-left: 3px solid #C78752;
+
+    border-radius: 10px;
+
+    font-family: "IBM Plex Serif", serif;
+
+    font-size: 1rem;
+
+    font-weight: 400;
+
+    line-height: 1.7;
+
+    color: #593B2B;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   BUTTON CONTAINER
+========================================= */
+
+.button-box {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    padding: 8px;
+}
+
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
 #closePopup {
+    min-width: 140px;
+
+    padding: 13px 22px;
+
     background-color: #E9B6A1;
-    border-color: #C78752;
+
+    border: 3px solid #C78752;
+
+    border-radius: 10px;
+
+    font-family: "Luckiest Guy", cursive;
+
+    font-size: 1.2rem;
+
+    color: #924E3C;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 0 #A96D43;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
 }
 
 #closePopup:hover {
     background-color: #F0C7B4;
+
     transform: translateY(-3px);
 
     box-shadow: 0 8px 0 #A96D43;
 }
 
-.section{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
+#closePopup:active {
+    transform: translateY(3px);
 
-.group{
-    display: flex;
-    flex-direction: row;
-    gap: 30px;
+    box-shadow: 0 2px 0 #A96D43;
 }
 
 
@@ -362,5 +557,29 @@ textarea:focus-visible {
     transition:
         border-color .25s ease,
         box-shadow .25s ease;
+    }
+
+     #video {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .group {
+        gap: 10px;
+    }
+
+    .section {
+        min-width: 120px;
+        padding: 12px;
+    }
+
+    #description {
+        font-size: 0.95rem;
+        padding: 14px;
+    }
+
+    #closePopup {
+        min-width: 120px;
+        font-size: 1rem;
     }
 }

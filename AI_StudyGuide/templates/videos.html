@@ -6,6 +6,9 @@
     <link rel="icon" href="../static/images/cramjam.jpeg" type="image/png">
     <link rel="stylesheet" href="../static/css/videos.css">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Cream+Soda&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
 </head>
 <body>
   <h1 class="videos-welcome">WELCOME TO CRAM CANVAS</h1>
@@ -26,7 +29,7 @@
    <div class="overlay" id="video-overlay">
         <div class="popup" id="video-popup">
             <!-- Each popup will display a video along with elements pertaining to that video -->
-            <iframe id="video" width="320px" height="400px">
+            <iframe id="video">
 
             </iframe>
             <h2 class="vid-title" id="vid-title">Video Title</h2>
@@ -46,7 +49,7 @@
                     <p id="uploader"></p>
                 </div>
             </div>
-            <h3>Description: </h3>
+            <h3 id="description"><u>Description:</u> </h3>
           <div class="button-box">
               <button id="closePopup">Close</button>
           </div>
