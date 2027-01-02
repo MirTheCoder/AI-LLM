@@ -98,3 +98,62 @@ def web_search(query: str, max_results: int = 10):
     except Exception as e:
         print("Error while trying to search for results: ", e)
         return{"success": False, "message": "It did not work"}
+
+#We will use this to describe our functions to the AI so that it can use the functions accordingly to do its tasks
+tools = [
+    {
+      "type": "function",
+      "function": {
+        "name": "create_cheat_sheet",
+        "description": "Creates a cheat sheet pdf for users that consist of a title, headers, and content",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string",
+              "description": "States the name of the document"
+            },
+            "document_title": {
+              "type": "string",
+              "description": "The title we will put at the topic of the pdf document when we write into it"
+            },
+            "sections": {
+                        "type": "array",
+                        "description": "Ordered list of document sections",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "heading": {
+                                    "type": "string",
+                                    "description": "Subheading for this section"
+                                },
+                                "content": {
+                                    "type": "string",
+                                    "description": "Paragraph text for this section"
+                                }
+                            },
+                            "required": ["heading", "content"]
+                }
+            }
+          },
+          "required": ["filename", "document_title", "sections"] #This lets our AI know exactly which fields our parameters for our function require
+        }
+      }
+    },
+
+    {
+        "type": "function",
+        "function": {
+            "name": "web_search",
+            "description": "Search the web for the latest videos on a topic",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string", "description": "search query for videos"},
+                    "max_results": {"type": "integer", "description": "The maximum number of results that will be returned from the search"}
+                },
+                "required": ["query"]
+            }
+        }
+    }
+  ]

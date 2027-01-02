@@ -4,6 +4,7 @@ from groq import BaseModel, Groq #Lets us talk to the Groq AI models
 import os
 import groq
 import json
+from tools import tools
 
 from fpdf import FPDF
 
@@ -136,64 +137,6 @@ def quiz_content(prompt):
         return {"success": False, "message": f"An error occurred: {e}"}
 
 
-#We will use this to describe to our AI how to use the function
-tools = [
-    {
-      "type": "function",
-      "function": {
-        "name": "create_cheat_sheet",
-        "description": "Creates a cheat sheet pdf for users that consist of a title, headers, and content",
-        "parameters": {
-          "type": "object",
-          "properties": {
-            "filename": {
-              "type": "string",
-              "description": "States the name of the document"
-            },
-            "document_title": {
-              "type": "string",
-              "description": "The title we will put at the topic of the pdf document when we write into it"
-            },
-            "sections": {
-                        "type": "array",
-                        "description": "Ordered list of document sections",
-                        "items": {
-                            "type": "object",
-                            "properties": {
-                                "heading": {
-                                    "type": "string",
-                                    "description": "Subheading for this section"
-                                },
-                                "content": {
-                                    "type": "string",
-                                    "description": "Paragraph text for this section"
-                                }
-                            },
-                            "required": ["heading", "content"]
-                }
-            }
-          },
-          "required": ["filename", "document_title", "sections"] #This lets our AI know exactly which fields our parameters for our function require
-        }
-      }
-    },
-
-    {
-        "type": "function",
-        "function": {
-            "name": "web_search",
-            "description": "Search the web for the latest videos on a topic",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "query": {"type": "string", "description": "search query for videos"},
-                    "max_results": {"type": "integer", "description": "The maximum number of results that will be returned from the search"}
-                },
-                "required": ["query"]
-            }
-        }
-    }
-  ]
 
 
 # We are creating a function that will allow users to send requests to our groq API in order for it to teach them.
